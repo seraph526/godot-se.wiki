@@ -5,31 +5,30 @@
 Godot支持灵活并且功能强大的[3D场景导入器](import_3d),它支持全场景导入.对许多艺术家和开发者来说这些足够了.但是,很多人却不喜欢这样的工作流程,更喜欢单独导入3D面片,在Godot的3D 编辑器中搭建场景.(请注意,对于高级功能,如骨骼动画,只能使用3D场景导入器)
 
 3D面片导入流程很简单,导入使用OBJ文件格式.导入的面片在.msh二进制文件中,用户可以用它做[面片初始化](class meshinstance),这个面片又可以反过来放置在场景编辑中任意位置.
-The 3D mesh import workflow is simple and works using the OBJ file format. The imported meshes result in a .msh binary file which the user can put into a [MeshInstance](class_meshinstance), which in turn can be placed somewhere in the edited scene.
 
-## Importing
+## 导入
 
-Importing is done through the Import 3D Mesh menu:
+导入是通过3D面片菜单实现的:
 
 <p align="center"><img src="images/mesh_import.png"></p>
 
-Which opens the Mesh import window:
+它会打开面片导入窗口:
 
 <p align="center"><img src="images/mesh_dialog.png"></p>
 
-This dialog allows the import of one more more OBJ files into a target path. OBJ files are converted to .msh files. Files are imported without any material on them, material has to be added by the user (See the [Fixed Materials](tutorial_fixed_materials) tutorial). If the external OBJ file is changed it will be re-imported, while keeping the newly assigned material.
+这个对话框允许导入一个或多个OBJ文件到目标路径.OBJ文件会被转换为.msh文件.导入的文件不包括贴图文件,贴图文件需要由用户手动填加(请查看[固定材质](tutorial_fixed_materials)教程).如果外部的OBJ文件改变了,需要被重新导入,同时更新贴图.
 
-## Options
+## 选项
 
-A few options are present. Normals is needed for regular shading, while Tangents is needed if you plan to use normal-mapping on the material. In general, OBJ files describe how to be shaded very well, but an option to force smooth shading is available.
+这里有几个选项.通常的shading渲染,需要设置法线参数,如果想要在材质上使用法线映射,需要设置切线参数.通常,OBJ文件会被渲染的很好,但是强制平滑渲染的选项是可用的.
 
-Finally, there is an option to weld vertices. Given OBJ files are text-based, it is common to find some of these with vertices that do not mach, which results in strange shading. The weld vertices option merges vertices that are too close to keep proper smooth shading.
+最后,是焊接顶点的选项.鉴于OBJ文件是基于文本的,通常会发现一些顶点不匹配,会引起错误的渲染结果.焊接顶点选项会合并离得过近的顶点以保持渲染的平滑.
 
-## Usage
+## 用法
 
-Mesh resources (what this importer imports) are used inside MeshInstance nodes. Simply set them to the Mesh property of them.
+面片资源(由导入器导入)在面片初始化节点内使用.简单的将其设置为面片的属性
 
 <p align="center"><img src="images/3dmesh_instance.png"></p>
 
-And that is it.
+一切都OK了!
 
