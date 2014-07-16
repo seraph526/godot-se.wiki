@@ -3,8 +3,8 @@
 ## 介绍
 
 Godot支持灵活并且功能强大的[3D场景导入器](import_3d),它支持全场景导入.对许多艺术家和开发者来说这些足够了.但是,很多人却不喜欢这样的工作流程,更喜欢单独导入3D面片,在Godot的3D 编辑器中搭建场景.(请注意,对于高级功能,如骨骼动画,只能使用3D场景导入器)
-Godot supports a flexible and powerful [3D Scene importer](import_3d), that allows for full scene importing. For a lot of artists and developers this is more than enough. However, many do not like this workflow as much and prefer to import individual 3D Meshes and build the scenes inside the Godot 3D editor themselves. (Note that for more advanced features such as skeletal animation, there is no option to the 3D Scene Importer).
 
+3D面片导入流程很简单,导入使用OBJ文件格式.导入的面片在.msh二进制文件中,用户可以用它做[面片初始化](class meshinstance),这个面片又可以反过来放置在场景编辑中任意位置.
 The 3D mesh import workflow is simple and works using the OBJ file format. The imported meshes result in a .msh binary file which the user can put into a [MeshInstance](class_meshinstance), which in turn can be placed somewhere in the edited scene.
 
 ## Importing
