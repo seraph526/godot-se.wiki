@@ -8,25 +8,25 @@
 
 * 导入简单的场景,操控的物体,动画等.
 * 导入完整的场景.全部的场景可以在3D DCC软件中创建和更新,每次修改完毕后导入到Godot中,在引擎端只有很少的编辑工作要做.
-* Full cutscenes can be imported, including multiple character animation, lighting, camera motion, etc.
-* Scenes can be further edited and scripted in the engine, where shaders and environment effects can be added, enemies can be instanced, etc. The importer will update geometry changes if the source scene changes but keep the local changes too (in real-time while using the Godot editor!)
-* Textures can be all batch-imported and updated when the source scene changes.
+* 全过场动画导入,包括多角色动画,灯光,摄相机运动等.
+* 场景可以在引擎中进一步编辑和脚本化,可以加入渲染和环境效果,敌人的初始化等等.当源场景改变时,导入器会更新几何形状的变化,同时保持本地的变化(Godot编辑器是实时的)
+* 当源场景改变时,纹理可以批量导入和更新.
 
-This is achieved by using a very simple language tag that will be explained in detail later. 
+这些可以通过简单的语言标记实现,稍后我们会详细介绍.
 
-## The Import Process
+## 导入过程
 
-Import process begins with the 3D scene import menu:
+导入从3D场景导入菜单开始:
 
 <p align="center"><img src="images/3dimp_menu.png"></p>
 
-That opens what is probably the biggest of all the import dialogs:
+这会打开可有能是所有导入对话框中最大的一个:
 
 <p align="center"><img src="images/3dimp_dialog.png"></p>
 
-Many options exist in there, so each section will be explained as follows:
+它有很多选项,下面每个部分都会一一讲解到:
 
-## Source & Target Paths
+## (源和目标路径)Source & Target Paths
 
 To import, two options are needed. The first is a source .dae file (.dae stands for Collada. More import formats will eventually added, but Collada is the most complete open format as of this writing).
 A target folder needs to be provided, so the importer can import the scene there. The imported scene will have the same filename as the source one, except for the .scn extension, so make sure you pick good names when you export!
