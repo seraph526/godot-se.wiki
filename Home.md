@@ -1,12 +1,7 @@
-<p align="center"><img src="http://www.godotengine.org/wp/wp-content/uploads/2014/01/godot_logo_63px_alto-02-021.png"/></p>
 # 介绍
 
 欢迎来到Godot引擎中文wiki，本wiki将指导你使用Godot开发丰富多彩的游戏，本wiki翻译自godot官方wiki，不足之处请多多包涵  
 合作翻译:[https://github.com/sanikoyes/godot/wiki](https://github.com/sanikoyes/godot/wiki)
-# 介绍
-
-欢迎来到Godot引擎中文wiki，本wiki将指导你使用Godot开发丰富多彩的游戏，本wiki翻译自godot官方wiki，不足之处请多多包涵
-
 # 路线
 
 * [开发路线](devel_roadmap)
