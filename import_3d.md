@@ -26,10 +26,9 @@
 
 它有很多选项,下面每个部分都会一一讲解到:
 
-## (源和目标路径)Source & Target Paths
+## 源&目标路径(Source & Target Paths)
 
-To import, two options are needed. The first is a source .dae file (.dae stands for Collada. More import formats will eventually added, but Collada is the most complete open format as of this writing).
-A target folder needs to be provided, so the importer can import the scene there. The imported scene will have the same filename as the source one, except for the .scn extension, so make sure you pick good names when you export!
+要导入,需要两个选项.第一个是源.dae文件(Collada标准的.dae文件.更多的格式会被填加,但Collada是写此文章时最完善的开源格式).需要提供一个目标文件夹,以便可以导入场景.导入的场景会和源文件有同样的文件名,但后缀会是.scn,所以确保导出时你有好的命名.
 
 The textures will be copied and converted. Textures in 3D applications are usually just PNG or JPG files. Godot will convert them to video memory texture compression format (s3tc, pvrtc, ericsson, etc) by default to improve performance and save resources. 
 
