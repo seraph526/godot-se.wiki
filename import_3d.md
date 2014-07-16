@@ -1,13 +1,13 @@
-# 3D Scene Import
+# 3D 场景导入
 
-## Introduction
+## 简介
 
-Most game engines just import 3D objects, which may contain skeletons or animations and then all further work is done in the engine UI, like object placement, full scene animations, etc. In Godot, given the node system is very similar to how 3D DCC (Such as Maya, 3DS Max or Blender) tools work, full 3D scenes can be imported in all their glory. Additionally, by using a simple language tag system, it is possible to specify that objects are imported as several things, such as collidable, rooms and portals, vehicles and wheels, LOD distances, billboards, etc.
+大多游戏引擎只能导入3D物体,其中可能包括骨架或动画,之后的一些工作都是在引擎里完成的,如物体的放置,整个场景的动画等等.在Godot中,现有的节点系统和3D DCC软件很像(如Maya,3DS Max 或Blender),整个3D场景可以被完整的导入.此外,使用简单的标记系统,可以定义导入的物体为几个不同的部分,如碰撞,房间,车辆,车轮,LOD距离,广告牌等.
 
-This allows for some interesting features:
+这使它具有一些有趣的功能:
 
-* Importing simple scenes, rigged objects, animations, etc.
-* Importing full scenes. Entire scenarios can be created and updated in the 3D DCC and imported to Godot each time they change, then only little editing is needed from the engine side.
+* 导入简单的场景,操控的物体,动画等.
+* 导入完整的场景.全部的场景可以在3D DCC软件中创建和更新,每次修改完毕后导入到Godot中,在引擎端只有很少的编辑工作要做.
 * Full cutscenes can be imported, including multiple character animation, lighting, camera motion, etc.
 * Scenes can be further edited and scripted in the engine, where shaders and environment effects can be added, enemies can be instanced, etc. The importer will update geometry changes if the source scene changes but keep the local changes too (in real-time while using the Godot editor!)
 * Textures can be all batch-imported and updated when the source scene changes.
