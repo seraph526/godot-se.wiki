@@ -30,9 +30,10 @@
 
 要导入,需要两个选项.第一个是源.dae文件(Collada标准的.dae文件.更多的格式会被填加,但Collada是写此文章时最完善的开源格式).需要提供一个目标文件夹,以便可以导入场景.导入的场景会和源文件有同样的文件名,但后缀会是.scn,所以确保导出时你有好的命名.
 
-The textures will be copied and converted. Textures in 3D applications are usually just PNG or JPG files. Godot will convert them to video memory texture compression format (s3tc, pvrtc, ericsson, etc) by default to improve performance and save resources. 
+材质将被拷贝和转换.在3D程序中材质通常是PNG或JPG文件.Godot将默认转换材质为视频内存压缩格式(s3tc,pvrtc,ericsson等等)以便提高效率和保存资源.
 
-Since the original textures, 3d file and textues are usually not needed, it's recommended you keep them outside the project. For some hints on how to do this the best way, you can check the [Version Control & Project Organization](tutorial_vercontrol) tutorial.
+因为原始的材质,3D文件和材质通常不是必须的,建议将他们保存在项目文件夹之外.这里有一些如何更好的实现这些的建议,可以查看[版本控制&项目管理](tutorial_vercontrol)教程
+材质提供了两种选择.他们可以作为场景拷贝到相同的地方,或者拷贝到常用的路径下(在项目设置中设置).如果你选择这项,请确保没有两张贴图使用一样的名字.
 
 Two options for textures are provided. They can be copied to the same place as the scene, or they can be copied to a common path (configurable in the project settings). If you choose this, make sure no two textures are names the same.
 
@@ -183,4 +184,3 @@ In general, if the user deletes anything from the imported scene (node, mesh, ma
 #### Fresh Re-Import
 
 It can also happen that the source asset changed beyond recognition and a full fresh re-import is desired. If so, simply re-open the 3d scene import dialog from the Import -> Re-Import menu and perform re-import.
-
