@@ -33,42 +33,39 @@
 材质将被拷贝和转换.在3D程序中材质通常是PNG或JPG文件.Godot将默认转换材质为视频内存压缩格式(s3tc,pvrtc,ericsson等等)以便提高效率和保存资源.
 
 因为原始的材质,3D文件和材质通常不是必须的,建议将他们保存在项目文件夹之外.这里有一些如何更好的实现这些的建议,可以查看[版本控制&项目管理](tutorial_vercontrol)教程
-材质提供了两种选择.他们可以作为场景拷贝到相同的地方,或者拷贝到常用的路径下(在项目设置中设置).如果你选择这项,请确保没有两张贴图使用一样的名字.
+这里提供了两种保存材质的选择.他们可以拷贝到和场景相同的目录,或者拷贝到普通的目录下(在项目设置中设置).如果你选择这项,请确保没有两张贴图使用一样的名字.
 
-Two options for textures are provided. They can be copied to the same place as the scene, or they can be copied to a common path (configurable in the project settings). If you choose this, make sure no two textures are names the same.
+## 3D导入选项
+这部分包含很多选项改变导入流程的工作方式.这些(如HDR)会在其他部分做详细说明,通常图案可以在以"-somthing"结尾的选项中可见,如:
 
-## 3D Import Options
+*移除节点(-noimp)
+*设置材质Alpha(-alpha)
+*创建碰撞(-col)
 
-This section contains many options to change the way import workflow works. Some (like HDR) will be better explained in other sections, but in general a pattern can be visible in the options and that is, many of the options end with "-something". For example: 
+这意味着物体在3D DCC软件中的名字需要在末尾追加这些选项,以便告诉导入器导入的是什么.导入时,Godot将把按着设置转换他们.
 
-* Remove Nodes (-noimp)
-* Set Alpha in Materials (-alpha)
-* Create Collisions (-col).
-
-This means that the object names in the 3D DCC need to have those options appended at the end for the importer to tell what they are. When imported, Godot will convert them to what they are meant to be.
-
-Here is an example of how a scene in the 3D dcc looks (using blender), and how it is imported to Godot:
+这里是场景在3D dcc中样子(使用blender),并且如何导入到Godot中的示例:
 
 <p align="center"><img src="images/3dimp_blender.png"></p>
 
-Notice that:
+注意:
+*摄相机正常导入
+*创建一间屋子(-room)
+*创建一个门户(-portal)
+*面片填加静态碰撞(-col)
+*灯光不被导入(-noimp)
 
-* The camera was imported normally.
-* A Room was created (-room).
-* A Portal was created (-portal).
-* The Mesh got static collision added (-col).
-* The Light was not imported (-noimp).
+##选项细节
 
-## Options in Detail
+接下来是大多数选项的列表和它们功能的细节.
 
-Following is a list of most import options and what they do in more detail.
-
-#### Remove Nodes (-noimp)
-
+#### 移除节点 (-noimp)
+节点名字的末尾这个标记的,在导入时会被移除,不客它们是什么类型.事后删除他们是无意义的,因为如果源场景发生变化,它将被存储.
 Node names that have this at the end will be removed at import time, mo matter their type. Erasing them afterwards is most of the times pointless because the will be restored if the source scene changes.
 
-#### Import Animations
+#### 导入动画
 
+一些场景格式(.dae)支持一个或多个动画.如果这个选项被选中,一个[动画播放器](class_animationplayer)会被创建,而且其中包含动画
 Some scene formats (.dae) support one or more animations. If this is checked, an [AnimationPlayer](class_animationplayer) node will be created, containing the animations.
 
 #### Compress Geometry
