@@ -61,16 +61,14 @@
 
 #### 移除节点 (-noimp)
 节点名字的末尾这个标记的,在导入时会被移除,不客它们是什么类型.事后删除他们是无意义的,因为如果源场景发生变化,它将被存储.
-Node names that have this at the end will be removed at import time, mo matter their type. Erasing them afterwards is most of the times pointless because the will be restored if the source scene changes.
 
 #### 导入动画
 
 一些场景格式(.dae)支持一个或多个动画.如果这个选项被选中,一个[动画播放器](class_animationplayer)会被创建,而且其中包含动画
-Some scene formats (.dae) support one or more animations. If this is checked, an [AnimationPlayer](class_animationplayer) node will be created, containing the animations.
 
-#### Compress Geometry
+#### 几何压缩
 
-This option (disabled -or more like, always enabled- at the moment at the time of writing this) will compress geometry so it takes less space and renders faster (at the cost of less precision). 
+此选项(禁止,或者喜欢,通常启用,到写这些文章)通常会压缩几何以便使其占用更少的空间,很快的渲染(以损失少量的精度为代价)
 
 #### Force Generation of Tanget Arrays
 
