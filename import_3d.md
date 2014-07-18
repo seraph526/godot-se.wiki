@@ -80,10 +80,11 @@
 #### 设置材质透明度 (-alpha)
 大多数3D DCCS环境中,如果材质是透明的或拥有透明度是显而易见的,这几乎不会影响工作流程和最终的渲染结果.但是,当处即时渲染时,带alpha通道的渲染通常不那么完美,所以必须明确标明.
 
-Originally Godot detected this based on whether if the source texture had an alpha channel, but most image manipulation apps like Photoshop or Gimp will export this channel anyway even if not used. Code was added later to check manually if there really was any transparency in the texture, but artists will anyway and very often lay uvmaps into opaque parts of a texture and leave unused areas (where no UV exists) transparent, making this detection worthless. 
+原始的Godot检验其是否透明是基于源纹理是否含有alpha通道,但大多数图片程序像photoshop或者gimp都会导出这个通道,即使是在不使用的情况下.之后填加的代码会手动检测是否在此纹理中真的包含有透明信息,但是艺术家通常不管这些,而设置uvmaps到不透明的区域,而将未使用(没有UV存在的部分)保持透明,这使得这个检测变得毫无意义.
 
-Finally, it was decided that it's best to import everything as opaque and leave artists to fix materials that need transparency when it's obvious that they are not looking right (see the [Fixed Materials](tutorial_fixed_materials) tutorial). 
+最终,决定最好是将导入的所有东西都看作是固态的,当其看起来不正常时,让艺术家自己云设置需要透明的区域(请查看[固定材料](固定贴图教程.)
 
+作为辅助,因为每个3D工具允许命名材质,并保持他们导出的名字,这(-alpha)编辑器因为它们的名字会修饰3D场景导入器,材质将使用alpha通道来记录透明.
 As a helper, since every 3D dcc allows naming the materials and keeping their name upon export, the (-alpha) modifier in their name will hint the 3D scene importer in Godot that this material will use the alpha channel for transparency.
 
 #### Set Vert. Color in Materials (-vcol)
