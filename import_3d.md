@@ -73,13 +73,12 @@
 #### 强制创建切线阵列
 
 导入器会发现使用的法线贴图,或者源文件 包含切线/副法线信息.法线贴图需要这些矩阵信息以便正常工作,许多导出者都知道导出这些信息有什么用途.但是,有可能导出的内容不带有这些信息,结果,导致法线贴图不正常工作.如果你发现当导入场景后,法线贴图不正常工作,打开这一选项.
-#### SRGB ->线性扩散贴图
+#### SRGB -> 线性漫反射贴图
 
-When rendering using HDR (High Dynamic Range) it might be desirable to use linear-space textures to achieve a more real-life lighting. Otherwise, colors may saturate and contrast too much when exposure changes. This option must be used together with the SRGB option in [WorldEnvironment](class_worldenvironment). The texture import options also have the option to do this conversion, but if this one is turned on, conversion will always be done to diffuse textures (usually what is desired). For more information, read the [HDR Tutorial](tutorial_hdr).
+当渲染使用HDR(High Dynamic Range)时,可能期望使用线性空间贴图以达到真实的灯光效果.另外,颜色饱和度和对比度在曝光变化时会变化非常大.这个选项必须和SRGB选项一同[世界环境](class worldenviroment)一起使用.这个纹理导入选项也有做此变换的选项,但是,如果这项是开启的,纹理通常被渲染为漫反射纹理(通常希望如此).更多信息,请阅读[HDR教程](tutorial had).
 
-#### Set alpha in materials (-alpha)
-
-When working with most 3D dccs, its pretty obvious when a texture is transparent and has opacity and this rarely affects the workflow or final rendering. However, when dealing with real-time rendering, materials with alpha blending are usually less optimal to draw, so they must be explicitly marked as such. 
+#### 设置材质透明度 (-alpha)
+大多数3D DCCS环境中,如果材质是透明的或拥有透明度是显而易见的,这几乎不会影响工作流程和最终的渲染结果.但是,当处即时渲染时,带alpha通道的渲染通常不那么完美,所以必须明确标明.
 
 Originally Godot detected this based on whether if the source texture had an alpha channel, but most image manipulation apps like Photoshop or Gimp will export this channel anyway even if not used. Code was added later to check manually if there really was any transparency in the texture, but artists will anyway and very often lay uvmaps into opaque parts of a texture and leave unused areas (where no UV exists) transparent, making this detection worthless. 
 
