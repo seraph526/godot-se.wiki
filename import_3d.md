@@ -70,11 +70,10 @@
 
 此选项(禁止,或者喜欢,通常启用,到写这些文章)通常会压缩几何以便使其占用更少的空间,很快的渲染(以损失少量的精度为代价)
 
-#### Force Generation of Tanget Arrays
+#### 强制创建切线阵列
 
-The importer detects when you have used a normalmap texture, or when the source file contains tangent/binormal information. These arrays are needed for normalmapping to work, and most exporters know what they do when they export this. However, it might be possible to run into source scenes that do not have this information which, as a result, make normal-mapping not work. If you notice that normal-maps do not work when importing the scene, turn this on!
-
-#### SRGB -> Linear of Diffuse Textures
+导入器会发现使用的法线贴图,或者源文件 包含切线/副法线信息.法线贴图需要这些矩阵信息以便正常工作,许多导出者都知道导出这些信息有什么用途.但是,有可能导出的内容不带有这些信息,结果,导致法线贴图不正常工作.如果你发现当导入场景后,法线贴图不正常工作,打开这一选项.
+#### SRGB ->线性扩散贴图
 
 When rendering using HDR (High Dynamic Range) it might be desirable to use linear-space textures to achieve a more real-life lighting. Otherwise, colors may saturate and contrast too much when exposure changes. This option must be used together with the SRGB option in [WorldEnvironment](class_worldenvironment). The texture import options also have the option to do this conversion, but if this one is turned on, conversion will always be done to diffuse textures (usually what is desired). For more information, read the [HDR Tutorial](tutorial_hdr).
 
