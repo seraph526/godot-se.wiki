@@ -104,32 +104,28 @@
 
 第二种方法是在mesh节点上使用"-room"修改器.它将使用包含房间界限的mesh作为BSP Tree的基础.确认mesh形状是**closed**状态,所有法线**point outside**并且几体体是**not self-intersecting**,否则界限会计算错误(BSP Trees比较挑剔和难于控制的,这也是为什么它们几乎不再被使用的原因)
 
-The second way is to use the "-room" modifier on a mesh node. This will use the mesh as the base for the BSP tree that contains the room bounds. Make sure that the mesh shape is **closed**, all normals **point outside** and that the geometry is **not self-intersecting**, otherwise the bounds may be computed wrong (BSP Trees are too picky and difficult to work with, which is why they are barely used anymore..).
+不管哪种方法,房间都需要大门,下面我们会介绍到大门的相关内容.
 
-Anyway, the room will need portals, which are described next.
+#### 创建大门 (-portal)
 
-#### Create Portals (-portal)
+大门是从屋子观察外界的窗口.它们通常是房间表现的一些平面图形.如果大门被单独设置,它被用来从房间内外观看时激活遮挡.更多信息请查看,[大门&房间](tutorial_portals_rooms)的教程.
 
-Portals are the view to look outside a room. They are always some flat shape on the surface of a room. If the portal is left alone, it is used to activate occlusion when looking inside<->outside the room. Again, more information on the [Portals & Rooms](tutorial_portals_rooms) tutorial.
-
-Basically, the conditions to make and import a portal from the 3D DCC are:
-
-* It should be a child of a room.
-* It should lay on the surface of the room (this doesn't need to be super exact, just make it as close as you can by eye and Godot will adjust it)
-* It must be a flat, convex shape, any flat and convex shape is ok, no matter the axis or size.
-* Normals for the flat shape faces must **all point towards the OUTSIDE** of the room.
-
-Here is how it usually looks:
+基本上,从3D DCCl软件中制作和导入大门的情况是:
+*它是房间的一个子节点.
+*它在房间的表面(当然不需要太精确,只要保证在Godot里尽可能的接近)
+*它必须是平面的,凸边形,任意平面凸边形都可以,不用管坐标和大小.
+*平面的法线一定要指向房间的外面
+通常,它是下面这个样子:
 
 <p align="center"><img src="images/3dimp_portal.png"></p>
 
-To connect to rooms, simply make two identical portals for both rooms and place them overlapped. This does not need to be perfectly exact, again, as Godot will fix it.
+要联接房间,只需为两个房间制作两扇一样的门,并将它们重叠的放在一起就行了.不用十分的精确,Godto会自动对齐它们.
 
 #### [..]
 
-The rest of the tags in this section should be rather obvious, or will be documented/changed in the future.
+这个部分剩下的标签的功能都比较简单,或者有文档说明或者将来会有所更改.
 
-## Animation Options
+## 动画选项
 
 Some things to keep in mind when importing animations. 3D DCCs allow animating with curves for every x,y,z component, doing IK constraints and other stuff. When imported for real-time, animations are sampled (at small intervals) so all this information is lost. Sampled animations are fast to process, but can use considerable amounts of memory. 
 Because of this, the "Optimize" option exists but, in some cases, this option might get to break an animation, so make it sure to disable if you see this.
