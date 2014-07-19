@@ -85,23 +85,24 @@
 最终,决定最好是将导入的所有东西都看作是固态的,当其看起来不正常时,让艺术家自己云设置需要透明的区域(请查看[固定材料](固定贴图教程.)
 
 作为辅助,因为每个3D工具允许命名材质,并保持他们导出的名字,这(-alpha)编辑器因为它们的名字会修饰3D场景导入器,材质将使用alpha通道来记录透明.
-As a helper, since every 3D dcc allows naming the materials and keeping their name upon export, the (-alpha) modifier in their name will hint the 3D scene importer in Godot that this material will use the alpha channel for transparency.
 
-#### Set Vert. Color in Materials (-vcol)
+#### 设置材质的顶点着色(-vcol)
 
-Most 3D DCCs support vertex color painting. This is generally applied as multiplication or screen blending. However, it is also often the case that your exporter will export this information as all 1s, or export it as something else and you will not realize it. Since most of the cases this option is not desired, just add this to any material to confirm that vertex colors are desired.
+大部分3D DCCs支持顶点颜色.它通常是通过正片叠底或屏幕混合的方式实现.但是通常的情况是导出器导出这些信息全部为1,或者作为其他你不会意识到的东西.因为大多数情况下这个选项是不用理会的,只是要填加这一功能到其他贴图时才会用到顶点着色.
 
-#### Create Collisions (-col, -colonly)
+#### 创建碰撞 (-col, -colonly)
 
-These will only work for Mesh nodes, If the "-col" option is detected, a child static collision node will be added, using the same geometry as the mesh.
+这一功能只针对Mesh节点,如果"-col"选项被检测到,一个静态的碰撞子节点会被填加,使用相同的几何信息做为mesh.
 
-However, it is often the case that the visual geometry is too complex or too un-smooth for collisions, which end up not working well. To solve this, the "-colonly" modifier exists, which will remove the mesh upon import and create a [StaticBody](class_staticbody) collision instead. This helps the visual mesh and actual collision to be separated.
+但是,通常的情况是,虚拟的几何体太复杂或者碰撞设置太不平滑,最终会使其工作异常.为了解决这一问题,就要使用"-colonly"编辑器.它将移除导入的mesh,并创建一个[StaticBody](class staticbody)碰撞.这会帮助虚拟面片,让实际的碰撞分成多个不同的部分.
 
-#### Create Rooms (-room)
+#### 创建房间 (-room)
 
-This is used to create a room. As a general rule, any node that is a child of this node will be considered inside the room (including portals). For more information about rooms/portals, look at the [Portals & Rooms](tutorial_portals_rooms) tutorial.
+这个选项用来创建一个房间.通常,这个节点的任意子节点会被认为是在房间中(包括大门).更多关于房间/大门的信息,请查看[大门&房间](tutorial_portals_rooms)教程.
 
-There are two ways in which this modifier can be used. The first is using a Dummy/Empty node in the 3D app with the "-room" tag. For this to work, the "interior" of the room must be closed (geometry of the childrens should contain walls, roof, floor, etc and the only holes to the outside should be covered with portals). The importer will then create a simplified version of the geometry for the room. 
+有两种方法使用这个修改器.第一种是在3D程序中使用一个虚拟/空节点,这个节点被标注为"-room".为了让其工作,这个房间的"interior"必须是关闭状态(其子几何体要包含墙,屋顶,地板等等唯一的到外界的出口要被大门覆盖).之后导入器会为这个房间创建一个简单的几何体.
+
+第二种方法是在mesh节点上使用"-room"修改器.它将使用包含房间界限的mesh作为BSP Tree的基础.确认mesh形状是**closed**状态,所有法线**point outside**并且几体体是**not self-intersecting**,否则界限会计算错误(BSP Trees比较挑剔和难于控制的,这也是为什么它们几乎不再被使用的原因)
 
 The second way is to use the "-room" modifier on a mesh node. This will use the mesh as the base for the BSP tree that contains the room bounds. Make sure that the mesh shape is **closed**, all normals **point outside** and that the geometry is **not self-intersecting**, otherwise the bounds may be computed wrong (BSP Trees are too picky and difficult to work with, which is why they are barely used anymore..).
 
