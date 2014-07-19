@@ -126,52 +126,46 @@
 这个部分剩下的标签的功能都比较简单,或者有文档说明或者将来会有所更改.
 
 ## 动画选项
+当导入动画时要注意一些事项.3D DCCs允许在x,y,z上的动画曲线,组件,IK约束和其他的一些设置.当实时导入时,动画是被采样的(以很小的动画间隔),所以,所有的这些信息都是消失的.采样动画执行速度快,但是会使用较多的内存.
+因为这一原因,有了压缩这一选项,但是在一些情况下,这个选项会破坏动画,所以,如果你遇到这种情况,请取消此设置.
+一些动画是循环的(如行走动画),如果是这种情况,以"-cycle"或"-loop"结尾的动画名字,会被自动设置为循环.
 
-Some things to keep in mind when importing animations. 3D DCCs allow animating with curves for every x,y,z component, doing IK constraints and other stuff. When imported for real-time, animations are sampled (at small intervals) so all this information is lost. Sampled animations are fast to process, but can use considerable amounts of memory. 
-Because of this, the "Optimize" option exists but, in some cases, this option might get to break an animation, so make it sure to disable if you see this.
+## 导入脚本
 
-Some animations are meant to be cycled (like walk animations) if this is the case, animation names that end in "-cycle" or "-loop" are automatically set to loop.
+创建一个脚本来解析导入的场景是非常简单的.对后处理,改变材质,用几何体做有趣的东西,都是非常有效的.
+创建脚本通常如下所示:
 
-## Import Script
+````python`
 
-Creating a script to parse the imported scene is actually really simple. This is great for post processing, changing materials, doing funny stuff with the geometry, etc.
+`tool #needed so it runs in editor`
+`extends EditorScenePostImport`
 
-Create a script that basically looks like this:
+`func post_import(scene):`
+  `#do your stuff here`
+  `pass # scene contains the imported scene starting from the root node`
 
-```python
+`````
+后导入函数将导入的场景作为参数(这些参数实际上是场景的根节点)
 
-tool #needed so it runs in editor
-extends EditorScenePostImport
+## 更新逻辑
 
-func post_import(scene):
-  #do your stuff here
-  pass # scene contains the imported scene starting from the root node
+其他类型的资源(如samples,meshes,fonts,images等等)改变时是全部重新导入的,用户所做的更改全部丢失.
 
-```
+因为3D场景是十分复杂的,它使用一个不一样的更新策略.用户可能使用引擎的一些功能做了一些设置,如果因为素材更新,重新导入后而使所做的修改全部丢失,是一件十分令人沮丧的事.
 
-The post_import function takes the imported scene as parameter (the paramenter is actually the root node of the scene).
+所以它采用了一个特别的更新策略.这个方法是,用户不会丢失任何他(她)所做的修改,只是被添加的数据或在Godot引擎里不能编辑的数据才会被更新.
+它像这样工作:
 
-## Update Logic
+#### 策略
+基于源资源的修改(如:.dae),重新导入,编辑器会记得场景原始的样子,并会跟踪你所做的修改,像重命名节点,移动或重定义父级关系.
+最终,以下的东西会被更新:
+*面片数据将被更新的场景替换
+*材质如果没有被用户编辑过,将会保持不变
+*大门和房屋的形状将会被新的场景替换
+*如果用户在Godot中移动了节点,变换将会保持不变.如果用户在源资源中移动了一个节点,这个变换将会被新资源替换掉.最终,如果节点在两处都有移动,变换将会被合并.
 
-Other types of resources (like samples, meshes, fonts, images, etc) are re-imported entirely when changed and user changes are not kept.
+通常,如果用户从导入的场景中删除了任何东西(节点,面片,材质等等).更新源资源会还原你所删除的东西.这是一个还原本地修改的好方法.如果你真的想从场景中删除一个不再想要的节点,要么从两处都删除它,要么在资源中添加"-noimp"标签.
 
-Because of 3D Scenes can be really complex, they use a different update strategy. The user might have done local changes to take advantage of the engine features and it would be really frustrating if everything is lost on re-import because the source asset changed.
+#### 全新重导入
 
-This led to the implementation of a special update strategy. The idea behind is that the user will not lose anything he or she did, and only added data or data that can't be edited inside Godot will be updated. 
-
-It works like this:
-
-#### Strategy
-
-Upon changes on the source asset (ie: .dae), and on re-import, the editor will remember the way the scene originally was, and will track your local changes like renaming nodes, moving them or reparenting them. Finally, the following will be updated:
-
-* Mesh Data will be replaced by the data from the updated scene.
-* Materials will be kept if they were not modified by the user.
-* Portal and Room shapes will be replaced by the ones from the updated scene.
-* If the user moved a node inside Godot, the transform will be kept. If the user moved a node in the source asset, the transform will be replaced. Finally, if the node was moved in both places, the transform will be combined.
-
-In general, if the user deletes anything from the imported scene (node, mesh, material, etc), updating the source asset will restore what was deleted. This is a good way to revert local changes to anything. If you really don't want a node anymore in the scene, either delete it from both places or add the "-noimp" tag to it in the source asset.
-
-#### Fresh Re-Import
-
-It can also happen that the source asset changed beyond recognition and a full fresh re-import is desired. If so, simply re-open the 3d scene import dialog from the Import -> Re-Import menu and perform re-import.
+如果资源被改得面目全非,那么就需要重新导入这一资源.如果是这样,只需从菜单中重新打开3D场景导入对话框:Import->Re-import,之后确认导入就可以了.
