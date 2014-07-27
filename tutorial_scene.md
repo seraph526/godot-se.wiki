@@ -10,39 +10,30 @@
 
 有许多类型的节点,一些显示图片,另外一些播放声音,还有一些显示3D模型等等.有许多这样的节点
 
-### Nodes
-
-But let's go to the basics. A node is a basic element for creating a game, it has the following characteristics:
-
-*  Has a name.
-*  Has editable properties.
-*  Can receive a callback to process every frame.
-*  Can be extended (to have more functions).
-*  Can be added other nodes as children.
-
+### 节点
+让我们开始学习基础知识.节点是创建游戏的基本元素,它有以下几个特点:
+*要定义一个名字
+*有可编辑的属性
+*逐帧运行以接收callback调用
+*可以被继承(拥有更多的函数)
+*可以作为其他节点的子节点
 
 <p align="center"><img src="images/tree.png"></p>
-The last one is very important. Nodes can have other nodes as children. When arranged in this way, the nodes become a *tree*. 
+最后一点很重要.节点可以拥有其他节点作为子节点.当我们按这种方式组织节点,节点便成了"tree".
 
-In Godot, the ability to arrange nodes in this way creates a powerful tool for organizing the projects. Since different nodes have different functions, combining them allows to create more complex functions.
-
-This is probably not clear yet and it makes little sense, but everything will click a few sections ahead. The most important fact to remember for now is that nodes exist and can be arranged this way.
-
-### Scenes
+在Godot中,按这种方式管理节点的方式成就了一个伟大的管理项目的工具.因为不同的节点有不同的函数,组合他们会创建更复杂的节函数.
+这些可能你还不太清楚,没什么太深的理解.但是所有这些将来都会有所说明.现在最重要的是要记住 ,节点的存在,而且可以按上述的方式组织节点.
+### 场景
 
 <p align="center"><img src="images/scene.png"></p>
-
-Now that the existence of nodes has been defined, the next logical step is to explain what a Scene is.
-A scene is composed of a group of nodes organized hierarchically (in tree fashion). It has the following properties:
-*  A scene always has only one root node.
-*  Scenes can be saved to disk and loaded back.
-*  Scenes can be *instanced* (more on that later).
-*  Running a game means running a scene. 
-*  There can be several scenes in a project, but for it to start, one of them must selected to be loaded first.
-
-Basically, the Godot editor is a *scene editor*. It has plenty of tools for editing 2D and 3D scenes as well as user interfaces, but all the editor revolves around the concept of editing a scene and the nodes that compose it.
-
-### Creating New Project
+既然已经定义了节点的存在,下一步便是说明什么是场景.场景由一组节点构成,这些节点被分级管理(以树的形式).它有以下的特征:
+*一个场景通常只有一个root节点
+*场景可以被保存到磁盘并加载加来
+*场景可以被*instanced*(后面会详细说明)
+*运行一个游戏也就是运行了一个场景
+*一个项目中可以有几个场景,但是要开始游戏,一定要先加载其中一个.
+基本上,Godot编辑器就是一个"场景编辑器".它有许多工具用来编辑2D和3D场景以及用户界面,但所有的编辑器都是都是围绕编辑场景和节点展开的.
+### 创建新项目
 
 Theory is boring, so let's change subject and go practical. Following a long tradition in tutorials, the first project will be a hello world. For this, the editor will be used.
 
