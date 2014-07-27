@@ -46,22 +46,19 @@
 
 <p align="center"><img src="images/instmany.png"/></p>
 
-Then try running the scene again:
+再一次运行场景:
 
 <p align="center"><img src="images/instmanyrun.png"/></p>
 
-Cool, huh? This is how instancing works.
+是不是很酷? 这就是实例如何工作的.
 
-###Editing Instances
-
-Select one of the many copies of the balls and go to the property editor. Let's make it bounce a lot more, so look for the bounce parameter and set it to 1.0:
+###编辑实例
+选中实例化的小球中的一个,打开属性编辑器.我们让它的弹力再大些,查看bounce参数,将其值设置为1.0:
 
 <p align="center"><img src="images/instedit.png"/></p>
+接下来,会出现一个绿色的"revert"按扭,当这个按扭出现时,意味着我们编辑一个实例场景的属性,将重写这个实例为特别的值.甚至属性在原场景中编辑过.自定义的值将会重写它们.按下"revert"按扭将恢复场景中原来的值.
 
-The next it will happen is that a green "revert" button appears. When this button is present, it means we modified a property from the instanced scene to override for a specific value in this instance. Even if that property is modified in the original scene, the custom value will always overwrite it. Pressing the revert button will restore the property to the original value that came from the scene.
-
-###Conclusion
-
-Instancing seems handy, but there is more to it than it meets the eye! The next part of the instancing tutorial should cover the rest..
+###结论
+实例化看起来很简单,实际上它还有很多功能,下一节实例化教程将会说明剩下的部分...
 
 
