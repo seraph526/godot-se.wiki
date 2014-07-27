@@ -34,81 +34,64 @@
 *一个项目中可以有几个场景,但是要开始游戏,一定要先加载其中一个.
 基本上,Godot编辑器就是一个"场景编辑器".它有许多工具用来编辑2D和3D场景以及用户界面,但所有的编辑器都是都是围绕编辑场景和节点展开的.
 ### 创建新项目
-
-Theory is boring, so let's change subject and go practical. Following a long tradition in tutorials, the first project will be a hello world. For this, the editor will be used.
-
-When godot executable is run outside a project, the Project Manager appears. This helps developers manage their projects.
+理论是枯燥的.让我们改变主题,实践一下.跟随一个传统的教程,第一个工程将是"helloworld".为此,将使用编辑器.
+当Godot在项目外运行时,工程管理器将会出现.它帮助开发者管理他们的项目.
 
 <p align="center"><img src="images/newproject.png"></p>
-
-To create a new project, the "New Project" option must be used. Choose and create a path for the project and specify the project name:
+要创建一个新项目.要使用"new Project"选项.选择并创建项目路径和定义项目名称.
 
 <p align="center"><img src="images/newproj.png"></p>
 
-### Editor
-
-Once the "New Project" is created, the next step is opening it. This will open the Godot editor. Here is how the editor looks when freshly opened:
+### 编辑器
+新项目创建后,下一步就是打开它.这将打开Godot编辑器.下图是我们新打开时编辑器的样子.
 
 <p align="center"><img src="images/editor.png"></p>
-
-
-As mentioned before, making games in Godot feels like being in a kitchen, so let's open the refrigerator and add some fresh nodes to the project. We'll begin with a Hello World! To do this, the "New Node" button must be pressed:
+如前文所述,在Godot中制作游戏,就像置身于厨房.所以,让我们打开冰箱并填加一些新节点到场景中去.我们将以"HelloWorld"项目开始.按下"新节点"按扭:
 
 <p align="center"><img src="images/newnode.png"></p>
 
-
-This will open the Create Node dialog, showing the long list of nodes that can be created:
+这将打开节点创建对话框,它显示了所能创建的节点的长度列表:
 
 <p align="center"><img src="images/createnode.png"></p>
-
-From there, select the "Label" node first. Searching for it is probably the quickest way:
+这里,我们选择"Label",搜索节点通常更快捷一些.
 
 <p align="center"><img src="images/nodesearch.png"></p>
- 
-And finally, create the Label! A lot happens when Create is pressed:
+ 最后,创建Label!.当创建按扭被按下时,发生了很多事:
 
 <p align="center"><img src="images/addedlabel.png"></p>
 
-First of all, the scene is changed to the 2D editor (because Label is a 2D Node type), and the Label appears, selected, at the top left corner of the viewport.
-The node appears in the scene tree editor (box in the top right corner), and the label properties apear in the Inspector (box in the bottom right corner).
-
-The next step, will be to change the "Text" Property of the label, let change it to "Hello, World!":
+首先,场景变为2D编辑器(因为Label是2D节点类型),Label显示,被选中,在viewport的左上角.
+节点出现在场景树编辑器中(在右上角),label属性出现在Inspector面板中(在右下角).
+下一步,我们将改变label的"Text"属性,将其值改为"Hello World":
 
 <p align="center"><img src="images/hw.png"></p>
-
-Ok, everything's ready to run the scene! Press the PLAY SCENE Button on the top bar (or hit F6):
+OK,所有的事都准备好了,可以运行场景了!点击顶部的"PLAY SCENE"按扭(或者按F6):
 
 <p align="center"><img src="images/playscene.png"></p>
 
-Aaaand.. Oops.
+哎呀
 
 <p align="center"><img src="images/neversaved.png"></p>
 
-Scenes need to be saved to be run, so save the scene to something like hello.scn in Scene -> Save:
+运行前场景要先保存,选择Scene->Save,保存场景为"helllo.scn"一类的名字
 
 <p align="center"><img src="images/savescene.png"></p>
- 
-And here's when something funny happens. The file dialog is a special file dialog, and only allows to save inside the project. `The project root is "res://" which means "resource path. This means that files can only be saved inside the project. For the future, when doing file operations in Godot, remember that "res://" is the resource path, and no matter the platform or install location, it is the way to locate where resource files are from inside the game.`
-
-After saving the scene and pressing run scene again, the "Hello, World!" demo should finally execute:
+这里有一些有趣的事情.文件对话框比较特别,它允许保存场景到工程内部.工程的根目录是"res://",它就是资源路径.也就是说,文件只能保存到项目内部.将来,当在Godot中做文件操作时,记住"res://"是资源路径,不管是什么平台或安装路径,这是从游戏内部定位资源的方法.
+在保存了场景并按下run之后,"Hello World!"最终正常运行了:
 
 <p align="center"><img src="images/helloworld.png"></p>
+成功了!!
 
-Success!!
+### 配置项目
+好了,是时候对项目做一些配置了.现在,运行场景是唯一执行程序的方法.项目通常都有向个场景,所以要将它们中的一个设置为主场景.主场景将在项目运行时被第一个加载.
+这些设置都被存储在engine.cfg文件中,这是一个纯文本的win.ini格式的文件,以便可以方便的编辑.还有很多选项可以设置以声明项目如何运行,为了让设置变得简单,可以通过项目设置对话框设置engine.cfg.
 
-### Configuring the Project
-
-Ok, It's time to do some configuration to the project. Right now, the only way to run something is to execute the current scene. Projects, however, have several scenes so one of them must be set as the main scene. This scene is the one that will be loaded at the time the project is run. 
-
-These settings are all stored in the engine.cfg file, which is a plaintext file in win.ini format, for easy editing. There are dozens of settings that can be set in that file to alter how a project executes, so to make matters simpler, a project setting dialog exists, which is sort of a frontend to editing engine.cfg
-
-To access that dialog, simply go to Scene -> Project Settings.
-
-Once the window opens, the task will be to select a main scene. This can be done easily by changing the application/main_scene property and selecting 'hello.scn'.
+要访问此对话框,可通过Scene->Project Settings打开.
+窗口打开后,任务是设置一个主场景.我们可以很容易的改变application/main_scene的属性,选择"hello.scn"为主场景
 
 <p align="center"><img src="images/main_scene.png"></p>
 
-With this change, pressing the regular Play button (or F5) will run the project, no matter which scene is being edited.
+修改后,点击"regular Play"按扭(或F5)会运行项目,无论当前是哪个场景被编辑.
 
 Going back to the project settings dialog. This dialog provides a lot of options that can be added to engine.cfg and show their default values. If the default value is ok, then there isn't any need to change it.
 When a value is changed, a tick is marked to the left of the name. This means that the property will be saved to the engine.cfg file and remembered. 
