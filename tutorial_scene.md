@@ -93,12 +93,11 @@ OK,所有的事都准备好了,可以运行场景了!点击顶部的"PLAY SCENE"
 
 修改后,点击"regular Play"按扭(或F5)会运行项目,无论当前是哪个场景被编辑.
 
-Going back to the project settings dialog. This dialog provides a lot of options that can be added to engine.cfg and show their default values. If the default value is ok, then there isn't any need to change it.
-When a value is changed, a tick is marked to the left of the name. This means that the property will be saved to the engine.cfg file and remembered. 
+返回项目设置对话框.这个对话框提供了很多可以填加到engine.cfg的选项,这里显示了它们的默认值.如果默认值是正确的,我们不需要云改变它们.当值改变时,名字左侧的选择框会变为选中状态.这意味着这个值会被保存到engine.cfg文件中,会被项目记住所做的更改.
+这里是边注,为将来提供参考,有一些断章取义(毕竟,这只是第一篇教程).通过使用[Globals](class_global)singleton可以填加自定义的设置选项,并且可以实时读取.
 
-As a side note, for future reference and a little out of context (this is the first tutorial after all!), it is also possible to add custom configuration options and read them in run-time using the [Globals](class_globals) singleton. 
 
-### To Be Continued...
+### 继续
+这篇教程讨论了"Scene**s**"和"Node**s**",但是示例只有**one**场景和**one**节点!不用担心,另一篇教程会解决这些问题...
 
-This tutorial talks about "Scene**s** and Node**s**", but so far there has been only **one** scene and **one** node! Don't worry, the next tutorial will deal with that...
 
