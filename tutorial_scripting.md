@@ -1,26 +1,25 @@
-# Scripting
+# 脚本
 
-### Introduction
+### 介绍
 
-Much has been said about tools that allow users to create video games without programming. It's been a dream for many independent developers to create games without learning how to code. This need has been around for a long time, even inside companies, where game designers wish to have more control of the game flow.
+讲了许多关于不编辑就可以让用户制作游戏的工具.这是许多独立开发者的梦想,不学编程就可以制作游戏.这一需求已经存在了很长时间了,甚至是在公司内部,游戏设计者也希望更多的控制游戏的流程.
 
-Many products have been shipped promising a no-programming environment, but the result is often incomplete, too complex or inefficient compared to traditional code. As a result, programming is here to stay for a long time. In fact, the general direction in game engines has been to add tools that try to reduce the amount of code that needs to be written for specific tasks, to speed up development. 
+许多产品被制作出来承诺无编辑环境,但是往往结果都是不完美的,太复杂或跟传统的代码比没有效率.结果,编辑在这里停滞了很长一段时间.事实上,游戏引擎中通常的做法是增加一些工具以减少为特殊任务重新编码的数量,加快开发的速度.
 
-In that sense, Godot has taken some useful design decisions towards that goal. The first and most important is the scene system. The aim of it is not obvious at first, but works well later on. That is, to relieve programmers from the responsibility of architecting code. 
+在这个意义下,Godot为了这个目标做了一些有用的决定策略.首先也是最重要的场景系统.开始,它的目的还不是很明确,但是后来工作的很好.那就是让程序员从架构设计的代码中解放出来.
 
-When designing games using the scene system, the whole project is fragmented in *complementary* scenes (not individual ones). Scenes complement each other, instead of being separate. There will be plenty of examples  about this later on, but it's very important to remember it.
+当使用场景系统设计游戏时,整个项目是碎片化的*补充*场景(不是各自独立的).各场景间相互补充,而不是各自独立.之后将会有大量的例子,但是要记住这非常重要.
 
-For those with a good amount of programming expertise, this means a different design pattern to MVC. Godot promises efficiency at the expense of dropping the MVC habits, which are replaced by the *scenes as a complement* pattern.
+为此有大量的专业编辑知识,这意味着一个不同于MVC的设计模式.Gosot允许放弃MVC模式的一些效率损失,取而代之的是*场景填充(scenes as a complement)*设计模式
 
-Godot also uses the [extend](http://c2.com/cgi/wiki?EmbedVsExtend) pattern for scripting, meaning that scripts extends from all the available engine classes.
+Godot脚本也使用[extend](http://c2.com/cgi/wiki?EmbedVsExtend)模式,也就是说脚本可以继承自有可能的引擎类.
 
 ### GDScript
+[GDScript](gdscript) (click link for reference)是动态类型脚本语言,以适应Godot引擎,设计它主要有以下几个目标:
+*第一个,也是最重要的,让它变得简单,熟悉,尽可能的易学.
+*使代码易读,让错误更安全.语法大部分是借鉴Python.
 
-[GDScript](gdscript) (click link for reference) is a dynamically typed scripting language to fit inside Godot. It was designed with the following goals:
-
-*  First and most importantly, making it simple, familiar and as easy to learn as possible.
-*  Making the code readable and error safe. The syntax is mostly borrowed from Python.
-
+程序员通常要花几天去学习它,不超过两周就会适应它.
 Programmers generally take a few days to learn it, and within two weeks feel comfortable with it.
 
 As with most dynamically typed languages though, the higher productivity (code is easier to learn, faster to write, no compilation, etc) is balanced with a performance penalty, but most critical code is written in C++ already in the engine (vector ops, physics, math, indexing, etc), making the resulting performance more than enough for most types of games.
