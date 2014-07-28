@@ -16,22 +16,17 @@
 任何类型的游戏都可以十分简单的想像出这样的图表.只要写下想法中的元素,然后用箭头标注所有权关系.
 这个图表存在后,制作游戏基本就成了为这些节点创建场景,使用实例化(通过代码,之后会介绍,或者通过编辑器)表示所有权关系
 
-编写游戏的大
+编写游戏的大部分时间(或者一般的软件)都花在设计游戏模式并让游戏组件适应这一模式上.基于场景的设计取代了这些,使得开发更快更直接,允许直接关注游戏本身.基于场景/实例化的设计节省了大部分上述的工作,使工作变得十分有效率,因为大部分组件被直接映射成一个场景.这样,不再需要或只需很少的模式代码.
 
-Most of the time programming games (or software in general) is spent designing an architecture and fitting game components to that architecture. Designing based on scenes replaces that and makes development much faster and more straightforward, allowing to concentrate on the game itself. Scene/Instancing based design is extremely efficient at saving a large part of that work, since most of the components designed map directly to a scene. This way, none or little architectural code is needed.
-
-The following is a more complex example, an open-world type of game with lots of assets and parts that interact: 
+下面是一个复杂点的例子,一个开放沙盒类型的游戏,其中有很多资源或部分是交互的:
 
 <p align="center"><img src="images/openworld_instancing.png"/></p>
 
-Make some rooms with furniture, then connect them. Make a house later, and use those rooms are the interior.
-The house can be part of a citadel, which has many houses. Finally the citadel can be put on the world map terrain. Add also guards and other NPCs to the citadel by previously creating their scenes. 
+用家具搭建一些屋子,之后连接它们.制作一间房子,用这些房间作为这间房子的内部.这间房子可能是堡垒的一部分,堡垒有许多房子组成.最后,堡垒可以被放置到世界地图上.也要填加一些守卫和一些NPCsg到先前创建的场景中.
+使用Godot,可以快速的按你所想实现游戏,因为只是多个场景的制作和初始化.编辑器UI也设计成无需程序员操作的模式,所以,通常一个游戏开发小组包括3D或2D艺术家,关卡设计师,游戏设计师,动画师等等,都是通过编辑器界面工作.
 
-With Godot, games can grow as quickly as desired, as only more scenes have to be made and instanced. The editor UI is also designed to be operated by non programmers too, so an usual team development process involves 3D or 2D artists, level designers, game designers, animators, etc all working with the editor interface.
 
-###Information Overload!
-
-Do not worry to much, the important part of this tutorial is to create awareness on how scenes and instancing are used in real life. The best way to understand all this is to make some games. 
-
-Everything will become very obvious when put to practice, so, please do not scratch your head and go on to the next tutorial!
+###信息超载!
+不要太担心,这篇文章主要是用来说明场景和实例化在真实生活是是如何使用的这一概念.最好的理解这些的方便是制作一些游戏.
+当你实践时所有的这些都会立刻变得显而易见,所以,不用挠头,开始下一篇教程吧!
 
