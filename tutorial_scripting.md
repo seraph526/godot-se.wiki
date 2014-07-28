@@ -20,9 +20,9 @@ Godot脚本也使用[extend](http://c2.com/cgi/wiki?EmbedVsExtend)模式,也就�
 *使代码易读,让错误更安全.语法大部分是借鉴Python.
 
 程序员通常要花几天去学习它,不超过两周就会适应它.
-Programmers generally take a few days to learn it, and within two weeks feel comfortable with it.
+像其他动态类型语言一样,高产出(代码易学,可快速编写,没有编译等等)是以平衡效率为代价的,但是引擎中大部分核心代码是用C++编写的(Vector ops,phsics,math,indexing等等),对大部分类型的游戏来说保证足够的效率.
 
-As with most dynamically typed languages though, the higher productivity (code is easier to learn, faster to write, no compilation, etc) is balanced with a performance penalty, but most critical code is written in C++ already in the engine (vector ops, physics, math, indexing, etc), making the resulting performance more than enough for most types of games.
+
 
 In any case, if more performance is required, critical sections can be rewritten in C++ and exposed transparently to the script. This allows for replacing a GDScript class with a C++ class without altering the rest of the game.
 
