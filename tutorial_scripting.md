@@ -22,57 +22,48 @@ Godot脚本也使用[extend](http://c2.com/cgi/wiki?EmbedVsExtend)模式,也就�
 程序员通常要花几天去学习它,不超过两周就会适应它.
 像其他动态类型语言一样,高产出(代码易学,可快速编写,没有编译等等)是以平衡效率为代价的,但是引擎中大部分核心代码是用C++编写的(Vector ops,phsics,math,indexing等等),对大部分类型的游戏来说保证足够的效率.
 
+任何情况下,如果要求更高的运行效率,重要部分的代码可以用C++重写并且暴露给脚本.允许用C++的类替换GDScript类,而不用改变游戏的其他部分.
 
 
-In any case, if more performance is required, critical sections can be rewritten in C++ and exposed transparently to the script. This allows for replacing a GDScript class with a C++ class without altering the rest of the game.
+### 脚本化场景
 
-### Scripting a Scene
+在继续之前,确保已经阅读了[GDScript](gdscript)相关说明.它是一个简单的语言,说明非常短,看一下不用花太长时间.
 
-Before continuing, please make sure to read the [GDScript](gdscript) reference. It's a simple language and the reference is short, should not take more than a few minutes to glance.
+#### 场景设置
 
-#### Scene Setup
-
-This tutorial will begin by scripting a simple GUI scene. Use the add node dialog to create the following hierarchy, with the following nodes:
+教程以脚本化一个简单的GUI场景开始.使用增加节点对话框用下面提到的节点创建下面的结构:
 
 *  Panel
     * Label
     * Button
-
-It should look like this in the scene tree:
+它在场景树中的样子如图所示:
 
 <p align="center"><img src="images/scriptscene.png"></p>
-
-And try to make it look like this in the 2D editor, so it makes sense:
+同时确保它看起来像是在2D编辑器中,所以它是有意义的:
 
 <p align="center"><img src="images/scriptsceneimg.png"></p>
+最后,保存场景,一个合适的名字可以是"sayhello.scn"
 
-Finally, save the scene, a fitting name could be "sayhello.scn"
-
-#### Adding a Script
-
-Select the Panel node, then press the "Add Script" Icon as follows:
+#### 填加脚本
+选择Panel节点,然后点击"Add Script"图标:
 
 <p align="center"><img src="images/addscript.png"></p>
-
-The script creation diallog will popup. This dialog allows to select the language, class name, etc. 
-GDScript does not use class names in script files, so that field is not editable.
-The script should inherit from "Panel" (as it is meant to extend the node, which is of Panel type, this is automatically filled anyway).
-Select the filename for the script (if you saved the scene previously, one will be automatically generated as sayhello.gd) and push "Create":
+会弹出脚本创建对话.这个对话框允许选择语言,类名等等.
+GDScript在脚本文件中不使用类名.所以该区域不可编辑.
+脚本要继承自"Panel"(因为这意味着继承的节点类型为Pannel,这里是自动由编辑器填充的).
+选择脚本名称(如果你之前保存过场景,那么脚本会被自动命名为sayhello.gd),之后点击"Create"按扭.
 
 <p align="center"><img src="images/scriptcreate.png"></p>
-
-Once this is done, the script will be created and added to the node. You can see this both as an extra icon in the node, as well as in the script property:
+这些完成后,脚本就创建了,并且被填加到节点上.你可以在extra图标看到它,也可以在脚本属性找到:
 
 <p align="center"><img src="images/scriptadded.png"></p>
 
-
-To edit the script, pushing the icon above should do it (although, the UI will take you directly to the Script editor screen). So, here's the template script:
+要编辑脚本,点击上面的按扭(虽然,UI可以让你直接到脚本编辑器界面),以下是script的模板:
 
 <p align="center"><img src="images/script_template.png"></p>
+它里面没有很多东西.当节点(和它的子节点)进入激活的场景时会调用"_ready()"函数.(记住,这不是构造函数,构造函数是"_init()")
 
-There is not much in there. The "_ready()" function is called when the node (and all it's children) entered the active scene. (Remember, It's not a constructor, the constructor is "_init()" ). 
-
-#### Handling a Signal
+#### 信号处理
 
 Signals are used mostly in GUI nodes, (although other nodes have them too). Signals are "emitted" when some specific kind of action happens, and can be connected to any function of any script instance. In this step, the "pressed" signal from the button will be connected to a custom function.
 
