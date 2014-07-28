@@ -64,31 +64,24 @@ GDScript在脚本文件中不使用类名.所以该区域不可编辑.
 它里面没有很多东西.当节点(和它的子节点)进入激活的场景时会调用"_ready()"函数.(记住,这不是构造函数,构造函数是"_init()")
 
 #### 信号处理
-
-Signals are used mostly in GUI nodes, (although other nodes have them too). Signals are "emitted" when some specific kind of action happens, and can be connected to any function of any script instance. In this step, the "pressed" signal from the button will be connected to a custom function.
-
-There is a GUI for connecting signals, just select the node and press the "Signals" button:
+Signals大多是使用在GUI节点中,(虽然其他节点也有这些).当一些特别的动作发生时会发送Signals,可以连接到任意脚本实例的任何程序.在这个步骤中,按扭上的点击(pressed)信号将被链接到一个自定义的函数.
+有个GUI用来连接signals,只要选中节点并点击"Signals"按扭:
 
 <p align="center"><img src="images/signals.png"></p>
-
-Which will show the list of signals a Button can emit.
+这将显示按扭能发射的信号的列表.
 
 <p align="center"><img src="images/button_connections.png"></p>
+但是这个示例不会使用它.我们不想制作一个太简单的东西.所以,请关闭那个屏幕!任何情况下,在这一点上,非常清楚,我们对点击信号有兴趣.我们不通过可视化界面创建它,而是通过代码的方式.
+对此,有一个Godot程序员经常会用到的函数,这就是[get_node](class_node#get_node)().此函数通过路径得到当前树结构下的节点,或场景上的其它元素.路径是指向挂载脚本的节点.
 
-But this example will not use it. We don't want to make things *too* easy. So please close that screen!
-In any case, at this point it is clear that that we are interested in the "pressed" signal, so instead of doing it with the visual interface, the connection will be done using code. 
-
-For this, there is a function that is probably the one that Godot programmers will use the most, this is [get_node](class_node#get_node)(). This function uses paths to fetch nodes in the current tree or anywhere in the scene, relative to the node holding the script.
-
-To fetch the button, the following must be used:
+为了得到button,要使用如下语句:
 
 ```python
 
 get_node("Button")
 
 ```
-
-So, next, a callback will be added for when a button is pressed, that will change the label's text:
+然后,下一步,挡button点击时,返回调用callback会被填加到脚本.这将会改变label上文本的内容:
 
 ```python
 
@@ -96,21 +89,18 @@ func _on_button_pressed():
 	get_node("Label").set_text("HELLO!")
 
 ```
-
-Finally, the button "pressed" signal will be connected to that callback in _ready(), by using [connect](class_object#connect)().
+最终,按扭"pressed"信号会被连接到_ready()中的callback,使用[connect](class_object#connect)().
 
 ```python
 
 func _ready():
 	get_node("Button").connect("pressed",self,"_on_button_pressed")
 ```
-
-The final script should look like this:
+最终的脚本看起来像这个样子:
 
 ```python
 
-
-extends Panel
+扩展Panel
 
 # member variables here, example:
 
@@ -125,8 +115,7 @@ func _ready():
 
 
 ```
-
-Running the scene should have the expected result when pressing the button:
+运行场景当你按下按扭时,会得到我们预期的效果.
 
 <p align="center"><img src="images/scripthello.png"></p>
 
