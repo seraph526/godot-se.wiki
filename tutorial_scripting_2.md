@@ -1,12 +1,11 @@
-# Scripting (Continued)
+# 脚本 (继续)
 
-### Processing
+### 处理
+Godot中的一些行为是通过callbacks或虚函数触发的,所以不需要写一直监测运行的代码.另外,许多事情可以由动画师来完成.
 
-Several actions in Godot are triggered by callbacks or virtual functions, so there is no need to check for writing code that runs all time time. Additionally, a lot can be done with animation players.
+但是,通常还是要在每一帧运行一个脚本的情况.有两种运行模式,空闲处理和固定处理.
 
-However,it is still a very common case to have a script process on every frame. There are two types of processing, idle processing and fixed processing.
-
-Idle processing is activated with the [Node.set_process](class_node#set_process)() function. Once active, the [Node._process](class_node#set_process)() callback will be called every frame. Example:
+空闲处理通过 [Node.set_process](class_node#set_process)() 函数激活.激活后, [Node.set_process](class_node#set_process)() 每帧都会执行.
 
 ```python
 
@@ -17,10 +16,9 @@ func _process(delta):
 	[dosomething..]
 
 ```
-The delta parameter describes the time elapsed (in seconds, as floating point) since the previous call to _process().
-Fixed processing is similar, but only needed for synchronization with the physics engine.
-
-A simple way to test this is to create a scene with a single Label node, with the following script:
+delta参数描述从上次调用_process()到现在过去的时间(以秒为单位的浮点类型)
+固定处理类似,唯一的要求是要和物理引擎同步.
+简单的测试这点的方法是创建一个只有一个Lable节点的场景,代码如下:
 
 ```python 
 extends Label
@@ -35,16 +33,13 @@ func _process(delta):
 	set_text(str(accum))
 
 ```
+这会显示一个按秒增加的计算器.
 
-Which will show a counter increasing each second.
-
-### Groups
-
-Nodes can be added to groups (as many as desired per node). This is a simple yet useful feature for organizing large scenes. There are two ways to do this, the first is from the UI, from tne Groups button:
+### 组
+节点可以被添加到组中(每个节点下,你想要多少都可以).这对于管理大场景来说是简单而且有效的功能.有两种方法做这个,第一种方法是通过UI,从组按扭实现:
 
 <p align="center"><img src="images/groups.png"></p>
-
-And the second from code. One useful example would be, for example, to tag scenes which are enemies. 
+第二种方法是通过代码.这是一个有用的例子,如,标记场景,谁是敌人. 
 
 ```python 
 
@@ -52,7 +47,7 @@ func _ready():
 	add_to_group("enemies")
 
 ```
-
+这种方式,如果玩家潜行到秘密基地,如果被发现,所有的组中的敌人都会被警报.
 This way, if the player, sneaking into the secret base, is discovered, all enemies can be notified about the alarm sounding, by using [SceneMainLoop.call_group](class_scenemainloop#call_group)():
 
 ```python 
