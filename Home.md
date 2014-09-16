@@ -31,6 +31,7 @@
 
 *  [视区/Viewports](tutorial_viewports)
 *  [分辨率适配](tutorial_multires)
+*  [鼠标和输入坐标](Mouse & Input Coordinates)
 *  [版本管理、文件组织](tutorial_vercontrol)
 *  [GUI 控件重定位](tutorial_gui_repositioning)
 *  [后台加载](Background loading)
