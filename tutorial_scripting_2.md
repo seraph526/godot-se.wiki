@@ -47,8 +47,7 @@ func _ready():
 	add_to_group("enemies")
 
 ```
-这种方式,如果玩家潜行到秘密基地,如果被发现,所有的组中的敌人都会被警报.
-This way, if the player, sneaking into the secret base, is discovered, all enemies can be notified about the alarm sounding, by using [SceneMainLoop.call_group](class_scenemainloop#call_group)():
+这种方式,如果玩家潜行到秘密基地,如果被发现,所有的组中的敌人都会发出警报.通过调用[SceneMainLoop.call_group](class_scenemainloop#call_group)():
 
 ```python 
 
@@ -57,9 +56,7 @@ func _on_discovered():
 	get_scene().call_group(0,"guards","player_was_discovered")
 
 ```
-
-The above code calls the function "player_was_discovered" on every member of the group "guards".
-Optionally, it is possible to get the full list of "guards" nodes by calling [SceneMainLoop.get_nodes_in_group](class_scenemainloop#get_nodes_in_group)():
+上述方法调用组中"guards"的每一位成员的函数"player_was_discovered".或者，通过调用[SceneMainLoop.get_nodes_in_group](class_scenemainloop#get_nodes_in_group)()得到"guards"节点全部列表:
 
 ```python
 
