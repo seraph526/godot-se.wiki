@@ -1,43 +1,35 @@
-# Simple 2D Game (Pong!)
+# 简单的2d游戏 (乒乓球!)
 
-### Pong
-In this simple tutorial, a basic game of Pong will be created. There are plenty of more complex examples in the demos included with the engine, but this should get introduced to basic functionality for 2D Games.
+### 乒乓球
+在这个简单的教程中，我们会创建一个简单的乒乓球游戏。引擎中有许多复杂的示例，但这个示例会简单介绍基本的2D游戏编程。
 
-### Assets
+### 资源 
 
-Some assets are included for this tutorial, the [pong pads, the ball and the divisor](media/pong_assets.zip).
+这个教程要包含一些资源文件[pong pads, the ball and the divisor](media/pong_assets.zip).
 
-### Scene Setup
-
-For the sake of the old times, the game will be in 640x400 pixels resolution. This can be configured in the Project Settings (see previous tutorials). The default background color should be set to black:
-
+### 场景设置
+因为是老年代的游戏，游戏设置为640*480分辨率。这可以在项目设置中设置（请参考前面的教程），默认场景颜色为黑色。
 
 <p align="center"><img src="images/clearcolor.png"></p>
-
-Create a [Node2D](class_node2d) node for the project root. Node2D is the base type for the 2D engine. After this, add some sprites ([Sprite](class_sprite) node) and set each to the corresponding texture. The final scene layour should look similar to this (note: the ball is in the middle!):
+为项目创建一个 [Node2D](class_node2d)节点做为根节点。Node2d是2D游戏引擎的基本类型。之后，填加精灵([Sprite](class_sprite) node)，并设置相应的纹理图。最终的场景效果如下图所示（注意：球是在场景中央的）:
 
 <p align="center"><img src="images/pong_layout.png"></p>
-
-The scene tree should, then look similar to this:
+场景结构，如图：
 <p align="center"><img src="images/pong_nodes.png"></p>
+保存场景为"pong.scn",并在项目属性中设置其为主场景
 
-Save the scene as "pong.scn" and set it as the main scene in the project properties. 
+### 输入行为设置
+电子游戏有许多输入方法...键盘，手柄，鼠标，触摸屏（多点触摸）。我们要做的是个乒乓球游戏，唯一的输入是控制拍子的上下。
 
-### Input Actions Setup
+处理所的可能的输入方式是件令人崩溃的事，而且会花费大量的代码。事实上，大部分游戏允许玩家自定义的使情况变得更糟。因此　，Godot创建了“输入行为（Input Actions）”这一功能。一个行为被定义后，还要定义相应的触发的方法。
 
-There are so many input methods for video games... Keyboard, Joypad, Mouse, Touchscreen (Multitouch). Yet this is pong. The only input that matters is for the pads going up and down.
-
-Handling all possible input methods can be very frustrating and take a lot of code. The fact that most games allow controller customization makes this worse. For this, Godot created the "Input Actions". An action is defined, then input methods that trigger it are added.
-
-Open the project properties dialog again, but this time move to the "Input Map" tab. 
-On it, add 4 actions: "left_move_up","left_move_down","right_move_up","right_move_down". Assign the keys that you desire. A/Z for left and Up/Down as keys should work in most cases.
+再次打开项目属性对话框，点击"Input Map"标签。在里，填加４种行为:"left_move_up","left_move_down","right_move_up","right_move_down".可以设置你希望使用的键位。大多情况下使用左边：A/Z，右边：Up/Down的设置方式。
 
 <p align="center"><img src="images/inputmap.png"></p>
 
 
-### Script
-
-Create a script for the root node of the scene and open it (should have been explained in the previous tutorial!). The script will inherit Node2D:
+### 脚本
+为根节点创建一个脚本，打开它（前面已经讲过了）。脚本要继承自Node2D:
 
 ```python
 extends Node2D
@@ -46,8 +38,7 @@ func _ready():
 	pass
 
 ```
-
-In the constructor, two things will be done. The first is to enable processing, and the second to store some useful values. Such values are the dimensions of the screen and the pad:
+在这个结构中，有两件事要做。第一，使proessing可用，第二，存储一些有用的值，这些值是场景和球拍的大小。
 
 ```python
 
@@ -63,8 +54,7 @@ func _ready():
 
 ```
 
-
-Then, some variables used for in-game will be added:
+然后，游戏中的一些变量：
 
 ```python
 
@@ -79,14 +69,12 @@ var direction = Vector2(-1,0)
 const PAD_SPEED = 150
 
 ```
-
-Finally, the process function:
+最后是处理函数：
 
 ```python
 func _process(delta):
 ```
-
-Get some useful values for computation. The first is the ball position (from the node), the second is the rectangles (Rect2) of the pads. Sprites by defaut center the textures, so a small adjustment of size/2 must be added.
+得到有用的值以便做运算处理。首先是球的位置(通过节点)，第二个是球拍的矩形（Rect2)。精灵默认是以纹理中心为中心点的，所以需要使用size/2调整下：
 
 ```python
 
@@ -94,22 +82,19 @@ Get some useful values for computation. The first is the ball position (from the
 	var left_rect = Rect2( get_node("left").get_pos() - pad_size/2, pad_size )
 	var right_rect = Rect2( get_node("right").get_pos() - pad_size/2, pad_size )
 ```
-
-Since the ball pos was obtained, integrating it should be simple:
+得到球的位置后，整合这些都比较简单:
 
 ```python
 	ball_pos+=direction*ball_speed*delta
 ```
-
-Then, now that the ball has a new position, it should be tested against everything. First, the floor and the roof:
+然后，小球有一个新的位置，要检测小球和其他物体的碰撞。首先是地板和天花板：
 
 ```python
 
 	if ( (ball_pos.y<0 and direction.y <0) or (ball_pos.y>screen_size.y and direction.y>0)):
 		direction.y = -direction.y
 ```
-
-If one of the pads was touched, change direction and increase speed a little.
+如果球拍有碰到小球，改变方向，并适当增加一些速度.
 
 ```python
 	if ( (left_rect.has_point(ball_pos) and direction.x < 0) or (right_rect.has_point(ball_pos) and direction.x > 0)):
@@ -119,8 +104,7 @@ If one of the pads was touched, change direction and increase speed a little.
 		direction = direction.normalized()
 
 ```
-
-If the ball went out of the screen, it's game over. Game restarts:
+如果小球离开屏幕范围，游戏结束，游戏重置：
 
 ```python
 	if (ball_pos.x<0 or ball_pos.x>screen_size.x):
@@ -128,14 +112,12 @@ If the ball went out of the screen, it's game over. Game restarts:
 		ball_speed=80
 		direction=Vector2(-1,0)
 ```
-
-Once everything was done with the ball, the node is updated with the new position:
+所有的小球状态处理完毕后，节点更新到新的位置：
 
 ```python
 	get_node("ball").set_pos(ball_pos)
 ```
-
-Only updating the pads according to player input. the Input class is really useful here:
+根据用户的更新球拍。输入类在这相当有用：
 
 ```python
 
@@ -161,8 +143,5 @@ Only updating the pads according to player input. the Input class is really usef
 	
 ```	 
 
-
-And that's it! a simple Pong was written with a few lines of code.
-
-
+收工!一个简单的乒乓球游戏就制作完了.
 
