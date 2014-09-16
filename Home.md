@@ -8,6 +8,7 @@
 
 * [开发路线](devel_roadmap)
 * [志愿者募集](devel_volunteers)
+* [常见问题](Frequently Asked Questions)
 
 # 教程
 
