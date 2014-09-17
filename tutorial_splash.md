@@ -1,33 +1,25 @@
-# Splash Screen
+# 启动画面（Splash Screen）
 
-### Tutorial
-
-This will be a simple tutorial to cement the basic idea of how the GUI subsystem works. The goal will be to create a really simple, static, splash screen. 
-
-Following is a file with the assets that will be used:
+### 教程
+这是一篇用于巩固GUI子系统如何工作知识点的教程。目标是创建一个简单的，静态的，启动画面。
+下面是要用到的文件：
 
 <p align="center"><img src="robisplash_assets.zip|}}
 
 
-### Setting Up
-
-Create a scene with screen resolution 800x450, and set it up like this:
+### 设置
+创建一个场景，分辨率为800×450,设置如下：
 
 <p align="center"><img src="images/robisplashscene.png"></p>
 <p align="center"><img src="images/robisplashpreview.png"></p>
-
-The nodes 'background" and "logo" are of [TextureFrame](class_textureframe) type. These have a special property for setting the texture to be displayed, just load the corresponding file.
+节点"background"和"logo"是 [TextureFrame](class_textureframe)类型。它有一个特别的属性用于设置纹理显示，只要加载相应的文件即可。
 
 <p align="center"><img src="images/texframe.png"></p>
-
-The node "start" is a [TextureButton](class_texturebutton), it takes several images for different states, but only the normal and pressed will be supplied in this example:
+节点"start"是 [TextureButton](class_texturebutton)类型，它需要几张不同状态的图片，但在这个示例中，只设置normal和pressed状态：
 
 <p align="center"><img src="images/texbutton.png"></p>
-
-Finally, the node "copyright" is a [Label](class_label). Labels can be set a custom font by editing the following property:
+最后，节点"copyright"是[Label](class_label)节点。Labels可以通过下述方式设置自定义字体：
 
 <p align="center"><img src="images/label.png"></p>
-
-As a side note, the font was imported from a TTF, there is a [specific tutorial](import_fonts) for importing fonts.
-
+说明一下，字体是从TTF格式导入来的.有一篇特别的字体导入教程 [specific tutorial](import_fonts)
 
