@@ -4,7 +4,7 @@
 这是一篇用于巩固GUI子系统如何工作知识点的教程。目标是创建一个简单的，静态的，启动画面。
 下面是要用到的文件：
 
-<p align="center"><img src="robisplash_assets.zip">
+<p align="center">[素材下载](robisplash_assets.zip)
 
 
 ### 设置
