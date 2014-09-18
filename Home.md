@@ -11,7 +11,7 @@
 * [常见问题](Frequently Asked Questions)
 
 # 教程
- *官方教程:[https://github.com/okamstudio/godot/wiki](https://github.com/okamstudio/godot/wiki)
+ *官方教程:[https://github.com/okamstudio/godot/wiki](https://github.com/okamstudio/godot/wiki)<br/>
  *非官方教程:
      1.[https://github.com/marynate/godot/wiki](https://github.com/marynate/godot/wiki)
      2.[http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/](http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/)
