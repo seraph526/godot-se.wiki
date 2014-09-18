@@ -18,7 +18,7 @@
      2.[http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/](http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/)
 #案例演示
 <a name="commercial" />
-### Commercial Games
+### 商业游戏
 
 * [Anthill](http://anthillgame.com/) by [Image & Form](http://imageform.se/), [_Download_](https://play.google.com/store/apps/details?id=com.thumbstargames.anthillfree)
 
@@ -26,11 +26,11 @@
 
 
 <a name="official" />
-### Official Demos
-_List official provided demos_
+### 官方Demos
+　　请移步官网下载：[http://www.godotengine.org/wp/download/](http://www.godotengine.org/wp/download/)
 
 <a name="community" />
-### Community Games and Demos
+### 社区游戏和Demos
 
 * [Checkers] (https://github.com/jonyrock/Checkers) by jonyrock
 
@@ -40,7 +40,7 @@ _List official provided demos_
 
 * [Robo Jump](http://www.godotengine.org/forum/viewtopic.php?f=8&t=105) by ret [_Download_](https://dl.dropboxusercontent.com/u/80689824/RoboJump_2014_02_16.zip)
 
-_List free/open source games and demos made with Godot Engine_
+_Godot Engine制作游戏列表_
 #官方教程翻译版
 ####  基础入门
 
