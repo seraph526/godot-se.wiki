@@ -1,33 +1,30 @@
-# Singletons (AutoLoad)
+# 单件(Singletons) /自动加载 (AutoLoad)
 
-### Introduction
+### 介绍 (Introduction)
 
-Scene Singletons are very useful things, as they represent a very common use case, but it's not clear at the begining where their value is.
+场景单件非常有用，它们代表了很常用的使用情况，但是一开始还不是很清楚它们的价值在哪？
 
-The scene system is very useful, but by itself it has a few drawbacks:
+场景系统是非常有用的，但是它有一些缺陷：
+*没有在场景间共用的存储信息的地方（如分数，获得的物品等等）
+*可以制作一个场景加载和释放另一个它的场景子节点，但这样做没办法让单一场景独立的正常工作
+*也可以使用"user://"存储固有信息到磁盘,让场景加载这些信息，但保存/读取操作在更换场景时是比较难处理的。
 
-*  There is no "common" place to store information (such as core, items obtained, etc) between two scenes.
-*  It is possible to make a scene that loads other scenes as children and frees them, while keeping that information, but then if that is done, it's not possible to run a scene alone by itself and expect it to work
-*  It is also possible to store persistent information to disk in `user://` and have scenes always load it, but saving/loading that while changing scenes is cumbersome.
+所以，使用Godot一段时间后，就会发现还是有必要有个东西能保存部分场景的内容：
+*经常加载的，无论场景是否从编辑器打开
+*全局变量，如用户信息，道具，钱等等
+*能解决切换场景和变换问题
+*有一些东西功能像单件这样，因为GDScript是设计为不支持全局变量的
 
-So, after using Godot for a while, it becomes clear that it is necessary to have parts of a scene that:
+因为上述原因，要存在自动加载节点和脚本。
 
-*  Are always loaded, no matter which scene is opened from the editor.
-*  Can keep global variables, such as player information, items, money, etc.
-*  Can handle switching of scenes and transitions.
-*  Just have something that acts like a singleton, since GDScript does not support global variables by design.
+### 自动加载 (Autoload)
 
-For this, the option for auto-loading nodes and scripts exists.
+自动加载的可以是继承自节点(Node)的一个场景，或一个脚本（会创建一个节点，并给其填加一个脚本）。通过Scene -> Project Settings -> AutoLoad设置自动加载。
 
-### Autoload
-
-Autoload can be a scene, or a script that inherits from Node (a Node will be created and the script will be set to it). They are added to the project in the Scene -> Project Settings -> AutoLoad tab.
-
-Each autoload needs a name, this name will be the node name, and the node will be always added to the root viewport before any scene is loaded.
+每个自动加载都需要设置一个name属性，这个名字就是节点的名字，这个节点通常会在场景加载前被填加到根视图(root viewport)。
 
 <p align="center"><img src="images/singleton.png"></p>
-
-This means, that a for a singleton named "playervariables", any node can access it by requesting:
+就是说，如果一个单件(singleton)的名字是"playervariables",任何节点都可以访问它：
 
 ```python
 
@@ -35,32 +32,30 @@ var player_vars = get_node("/root/playervariables")
 
 ```
 
-### Scene Switcher
+### 场景切换 (Scene Switcher)
 
-This short tutorial will explain how to make a scene switcher by using autoload.
-First download the template from here: [autoload.zip](media/autoload.zip), then open it.
+这个小教程演示了如果使用自动加载制作场景切换。
+首先，从这里下载模板:[autoload.zip](media/autoload.zip),然后打开它。
 
-Two scenes are present, scene_a.scn and scene_b.scn on an otherwise empty project. Each are identical and contain a button connected to a callback for going to the opposite scene. When the project runs, it starts n scene_a.scn. However, this does nothing and pressing the button does not work.
+该项目有两个场景，scene_a.scn和scene_b.scn。两个场景一样，都包含一个按扭并链接了一个回调函数，回调函数的功能是跳到对应的场景。运行项目，开始的场景是scene_a.scn，但是，什么都不会发生，点击按扭也没反应。
 
 ### global.gd
 
-First of all, create a global.gd script. The easier way to create a resource from scratch is from the resources tab:
+首先，创建一个global.gd脚本。简单的方法是创建从资源标签创建一个脚本资源:
 
 <p align="center"><img src="images/newscript.png"></p>
-
-Save the script to a file global.gd:
+保存脚本为global.gd:
 
 <p align="center"><img src="images/saveasscript.png"></p>
 
-
-The script should be opened in the script editor. Next step will be adding it to autoload, for this, go to: Scene -> Project Settings -> AutoLoad and add a new autoload with name "global" that points to this file:
+在脚本编辑器中打开golbal.gd。接下来，将它填加到自动加载，执行Scene -> Project Settings -> AutoLoad,新建一个名为"global"的自动加载，并指向这个文件:
 
 <p align="center"><img src="images/addglobal.png"></p>
 
-Now, when any scene is run, the script will be always loaded.
-So, going back to it, In the _ready() function, the current scene will be fetched. Both the current scene and global.gd are children of root, but the autoloaded nodes are always first. This means that the last child of root is always the loaded scene.
+现在，当任意场景运行时，这个脚本都会被加载。
+返到到编辑器，在_ready()函数中，当前场景会被捕获。当前场景和global.gd都是root的子节点，但是通常自动加载节点是第一个。也就是说，root的最后一个节点是加载的场景。
 
-Also, make sure that global.gd extends from Node, otherwise it won't be loaded.
+注意，确保global.gd继承自Node节点，否则它不会被加载。
 
 ```python
 
@@ -73,8 +68,7 @@ func _ready():
         current_scene = root.get_child( root.get_child_count() -1 )
 
 ```
-
-Next, is the function for changing scene. This function will erase the current scene and replace it by the requested one:
+接下来,编写改变场景的函数。这个函数会清除当前场景，并用请求的新场景替换当前场景：
 
 ```python
 
@@ -85,8 +79,7 @@ func goto_scene(scene):
         get_scene().get_root().add_child(current_scene)
 
 ```
-
-Finally, all that is left is to fill the empty functions in scene_a.gd and scene_b.gd:
+最后，剩下的就是编辑scene_a.gd和scene_b.gd中的函数:
 
 ```python
 #add to scene_a.gd
@@ -96,7 +89,7 @@ func _on_goto_scene_pressed():
 
 ```
 
-and
+和
 
 ```python
 #add to scene_b.gd
@@ -105,15 +98,6 @@ func _on_goto_scene_pressed():
         get_node("/root/global").goto_scene("res://scene_a.scn")
 
 ```
-
-Finally, by running the project it's possible to switch bewtween both scenes y pressing the button!
-
-(To load scenes with a progress bar, check out the next tutorial, [Background Loading](Background loading))
-
-
-
-
-
-
-
+最后，运行项目，它可以通过点击按扭在两个场景间切换了。
+(要用使用进度条加载场景，请查看下一篇教程,[Background Loading](Background loading))
 
