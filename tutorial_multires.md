@@ -1,37 +1,35 @@
-# Screen Scaling & Multiple Resolutions
+# 屏幕缩放&多分辨率
 
-### Base Resolution
-
-A base screen resolution for the project can be specified in the project settings. 
+### 基准分辨率（Base Resolution）
+项目的基准分辨率可以在项目设置中设定。
 
 <p align="center"><img src="images/screenres.png"></p>
 
-However, what it does is not completely obvious. When running on PC, the engine will attempt to set this resolution (or use something smaller if it fails). On mobile, consoles or devices with a fixed resolution or full screen rendering, this resolution will be ignored and the native resolution will be used instead. To compensate for this, Godot offers many ways to control how the screen will resize and stretch to different screen sizes.
+但是，这一功能不是十分明显。在PC端运行时，引擎会尝试设置这个设定的分辨率（失败时，会使用更小的分辨率）。手机端，控制台或有固定分辨率的设备或者全屏渲染，这个设定的分辨率会被忽略，而使用原生设备的分辨率。为了补偿这一点，Godot提供了许多方法控制屏幕的大小和缩放以便适应不同的屏幕分辨率。
 
-### Resizing
+### 重定义大小 (Resizing)
 
-There are several types of devices, with several types of screens, which in turn have different pixel density and resolutions. Handling all of them can be a lot of work, so Godot tries to make the developer's life a little easier. The [Viewport](class_viewport) node has several functions to handle resizing, and the root node of the scene tree is always a viewport (scenes loaded are instanced as a child of it, and it can always be accessed by calling `get_scene().get_root()` or `get_node("/root")` ). 
+有几种类型的设备，不同类型的屏幕，有不同的密度和分辨率。解决所有的这些问题有很多工作要做，所以Godot尝试使开发者的生活变得简单一点。[Viewport](class_viewport)节点有几个函数用于解决resizing的问题，屏幕的根节点通常会是一个viewport节点（加载的场景是它的一个子节点，通常可以通过"get_scene().get_root()"或"get_node("/root")访问)。
 
-In any case, while changing the root Viewport params is probably the most flexible way to deal with the problem, it can be a lot of work, code and guessing, so Godot provides a simple set of parameters in the project settings to handle multiple resolutions.
+任何情况下，改变Viewport的参数是解决这一问题的最灵活的方法，但有很多的工作要做，代码和假想情况，所以，Godot在项目设置中提供了一个简单的参数来解决多分辨率的问题。
 
-### Stretch Settings
+### 缩放设置 (Stretch Settings)
 
-Stretch settings are located in the project settings, it's just a bunch of configuration variables that provide several options:
+缩放设置可以在项目设置中找到，它是一系列的设置参数，提供了如下的一些选项：
 
 <p align="center"><img src="images/stretchsettings.png"></p>
 
-#### Stretch Mode
+#### 缩放模式　(Stretch Mode)
 
-* **Disabled**: The first is the stretch mode. By default this is disabled, which means no stretching happens (the bigger the screen or window, the bigger the resolution, always matching pixels 1:1).
-* **2D**: In this mode, the resolution specified in display/width and display/height in the project settings will be stretched to cover the whole screen. This means that 3D will be unaffected (will just render to higher-res) and 2D will also be rendered at higher-res, just enlarged.
-* **Viewport**: Viewport scaling is different, the root [Viewport](class_viewport) is set as a render  target, and still renders precisely to the resolution specified in the `display/` section of the project settings. Finally, this viewport is copied and scaled to fit the screen. This mode is useful when working with pixel-precise games, or just for the sake of rendering to a lower resolution for improving performance.
+* **Disabled**: 第一个参数是缩放模式。默认情况下，它是不可用的(disabled),不会有任何缩放（屏幕或窗口越大，分辨率越大，通常匹配像素比例为1:1)
+* **2D**: 在这个模式下，在项目设置中定义的分辨率的宽和高会被拉伸为整个屏幕大小，3D场景不会起作用（只是会渲染为higher-res),2D场景也会以higher-res渲染，但只是被拉大的。
+* **Viewport**: Viewport缩放有点不同，root [Viewport](class_viewport)会被设置为render target,会一直精确地渲染为项目设置中"display/"部分设定的分辨率值。最后，viewport 被复制并缩放为适应屏幕大小。当游戏需要精确到像素级时，或者要以低分辨率渲染提高游戏性能时，这一模式非常有用。
 
 <p align="center"><img src="images/stretch.png"></p>
 
-#### Stretch Aspect
+#### 缩放比例 (Stretch Aspect)
 
-* **Ignore**: Ignore the aspect ratio when stretching the screen. This means that the original resolution will be stretched to fit the new one, even if it's wider or narrower.
-* **Keep**: Keep aspect ratio when stretching the screen. This means that the original resolution will be kept when fitting the new one, and black bars will be added to the sides or the top/bottom of the screen.
-* **Keep Width**: Keep aspect ratio when stretching the screen, but if the resulting screen is taller than the specified resolution, it will be stretched vertically (and more vertical resolution will be reported in the viewport, proportionally). This is usually the best option for creating GUIs or HUDs that scale, so some controls can be anchored to the bottom ([See Tutorial](tutorial_gui_repositioning)).
-* **Keep Height**: Keep aspect ratio when stretching the screen, but if the resulting screen is wider than the specified resolution, it will be stretched horizontally (and more horizontal resolution will be reported in the viewport, proportionally). This is usually the best option for 2D games that scroll horizontally (like runners or platformers).
-
+* **Ignore**: 缩放时忽略比例。原始的分辨率会被拉伸以适应新的屏幕大小，无论新屏幕是宽是窄。
+* **Keep**: 保持比例缩放。缩放时保持原始的长宽比，在屏幕的左右两边，或上下，会根据需要填加黑边。
+* **Keep Width**: 保持宽度不变。缩放时，如果目标的屏幕比定义的尺寸要高，会被在垂直方向上拉伸（Viewport会在垂直分辨率上等比例缩放). 在创建需要缩放的GUIs或HUDs时，这通常是最好的选择，一些controls可以被定位到屏幕底部([See Tutorial](tutorial_gui_repositioning))。
+* **Keep Height**: 保持高度不变。缩放时，如果目标屏幕比定义时的尺寸要宽，会在水平方向上拉伸（Viewport会在水平分辨率上等比全缩放）对于2D横向滚屏游戏来说，这通常是个不错的选择（如跑酷类游戏或平台类游戏）。
