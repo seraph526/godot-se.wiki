@@ -42,8 +42,8 @@
 
 _Godot Engine制作游戏列表_
 #GDScript专区
-####[GDScript官方教程](GDScript)
-####[GDScript How To](GDScript_how_to)
+#####[GDScript官方教程](GDScript)
+#####[GDScript How To](GDScript-How-To)
 
 #官方教程翻译版
 ####  基础入门
