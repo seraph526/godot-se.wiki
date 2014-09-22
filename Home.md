@@ -41,6 +41,10 @@
 * [Robo Jump](http://www.godotengine.org/forum/viewtopic.php?f=8&t=105) by ret [_Download_](https://dl.dropboxusercontent.com/u/80689824/RoboJump_2014_02_16.zip)
 
 _Godot Engine制作游戏列表_
+#GDScript专区
+####[GDScript官方教程](GDScript)
+####[GDScript How To](GDScript_how_to)
+
 #官方教程翻译版
 ####  基础入门
 
