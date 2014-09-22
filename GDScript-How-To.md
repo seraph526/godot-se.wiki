@@ -1,14 +1,14 @@
 ####Scripting How-to
 
-* **How to clone a node**
+* **如何克隆一个节点**
 
 ```python
 var orig = get_node("SomeNode")
 var copy = orig.duplicate()
-add_child(copy) # copied node has to be add to scene tree manually
+add_child(copy) # 克隆的节点要手动填加到场景渲染树
 ```
 
-* **How to use JSON in GDScript**
+* **GDCript中如何使用JSON**
 
 ```python
 var d={}
@@ -17,18 +17,18 @@ if (err!=OK):
     print("error parsing json")
 ```
 
-* **How to use multi-dimension array**
+* **如何使用多维数组**
 ```python
 var a =[[1,2],[3,4]]
 ```
 
 
-* **How to save data to file system**
+* **如何保存数据到文件系统**
 ```python
 var gold = 150 # I have lots of gold!
 var f = File.new()
-var err=f.open("user://some_data_file",File.WRITE) #TODO: handle errors and such!
-# Note: You could probably just use store_var() for many purposes
+var err=f.open("user://some_data_file",File.WRITE) #TODO: 处理相关错误!
+# 注意:可以为了各种目的使用store_var()
 f.store_8(5) # store an integer
 f.store_string("some gold") # store a string
 f.store_var(gold) # store a variable
