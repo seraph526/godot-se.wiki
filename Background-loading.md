@@ -51,7 +51,7 @@ Ref<Resource> ResourceLoaderInteractive::get_resource();
 
 ## 示例
 
-引示例描述了如何加载一个新的场景。请参考[Scene Switcher](https://github.com/okamstudio/godot/wiki/tutorial_singletons#scene-switcher)示例的内容。
+引示例描述了如何加载一个新的场景。请参考[Scene Switcher](tutorial_singletons#scene-switcher)示例的内容。
 
 首先，设置一些变量，在游戏的主场景中初始化"current_scene"
 
