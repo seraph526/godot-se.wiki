@@ -1,14 +1,14 @@
-# Handling Quit Request
+# 处理退出请求 (Handling Quit Request)
 
-## Quitting
+## 退出 (Quitting)
 
-Most platforms have the option to request the application to quit. On desktops, this is usually done with the "x" icon on the window titlebar. On Android, the back button is used to quit when on the main screen (and to go back otherwise).
+许多平台要都要求程序有退出选项。在桌面端，通常在窗标题栏有一个"x"图标。在Android上，回退键用来退回到主屏幕（或者回退到其他地方）
 
-## Handling the Notification
+## 处理信号 (Handling the Notification)
 
-The [MainLoop](class_mainloop) has a special notification that is sent to all nodes when quit is requested: MainLoop.NOTIFICATION_WM_QUIT. 
+[MainLoop](class_mainloop)有一个特殊的信号，当有退出请求时，会发到所有的结点:MainLoop.NOTIFICATION_WM_QUIT.
 
-Handling it is done as follows (on any node):
+使用如下方法调用(在任何节点上都可以调用):
 
 ```python
 func _notification(what):
@@ -16,9 +16,9 @@ func _notification(what):
 		get_scene().quit() #default behavior
 ```
 
-When developing mobile apps, quitting is not desired unless the user is on the main screen, so the behavior can be changed.
+当开发mobile apps时，不需要退出功能，除非用户是在主屏幕界面，所以行为可以改变。
 
-It is important to note that by default, Godot apps have the built-in behavior to quit when quit is requested, this can be changed:
+注意，这十分重要，Godot apps有内建的退出行为，当需要退出时，可通过调用:
 
 ```python
 get_scene().set_auto_accept_quit(false)
