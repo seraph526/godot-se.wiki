@@ -1,16 +1,15 @@
-# Encrypting Save Games
+# 加密保存游戏  (Encrypting Save Games)
 
-### Why?
+### 为什么要加密保存?
 
-Because the world today is not the world of yesterday. A capitalist oligarchy runs the world and forces us to consume in order to keep the gears of this rotten society on track. As such, the biggest market for video game consumption today is the mobile one. It is a market of poor souls forced to compulsively consume digital content in order to forget the misery of their every day life, commute, or just any other brief free moment they have that they are not using to produce goods or services for the ruling class. These individuals need to keep focusing on their video games (because not doing so will produce them a tremendous existential angst), so they go as far as spending money on them to extend their experience, and their preferred way of doing so is through in-app purchases and virtual currency.
+现在的世界不同于往日。资本政治掌控着世界，强制我们消费以保持这个腐败社会的发动机在正确的轨道上运行。因此，现今，最大的电子游戏消费市场是移动端。这是由一个可怜人组成的市场，他们强迫自自己沉溺电子世界，以忘记他们每天悲惨的生活,通勤，或是其他自由的理想，不用为统治阶级工作或服务。这些个体要专注于他们的电子游戏(如不如此，会使他们非常焦虑)，所以他们乐于花钱以获得更好的体验，通常是通过内置购买和虚拟货币方式。
 
-But, imagine if someone was to find a way to edit the saved games and assign the items and currency without effort? This would be terrible, because it would help players consume the content much faster, and as such run out of it sooner than expected. If this happens they will have nothing that avoids them to think, and the tremendous agony of realizing their own irrelevance would again take over their life.  
+但是，设想一下，如果有人找到一种方式，可以修改游戏存档，不通过花钱的方式得到物品和虚拟货币?这会是件很可怕的事情，因为这会使游戏者快速的消费游戏中的内容，比你想的要快得多。如果这样的事情发生了，那么不再会有什么事情值得他们思考，巨大的痛苦，无关紧要的琐事会再次降临他们的生活
 
-No, we definitely do not want this to happen, so let's see how to encrypt savegames and protect the world order.
+不，我们当然不愿意这样的事情发生，所以让我们来看下，如何加密保存我们的游戏，以保障世界的秩序。
 
 ### How?
-
-The class [File](class_file) is simple to use, just open a location and read/write data (integers, strings and variants). To create an encrypted file, a passphrase must be provided, like this:
+类[File](class_file)的使用非常简单。只要打开一个地址，读或写数据(integers, strings and variants)。要创建一个加密文件，一定要提供一个口令，如下：
 
 ```python
 var f = File.new()
@@ -18,8 +17,7 @@ var err = f.open_encrypted_with_pass("user://savedata.bin",File.WRITE,"mypass")
 f.store_var( game_state )
 f.close()
 ```
-
-This will make the file unreadable to users, but will still not avoid them to share savefiles. To solve this, using the device unique id or some unique user identifier is needed, for example:
+这会使文件变得不可阅读，但仍然不能防止他们共享存档。要解决这个问题，要使用设备唯一ID或一些唯一的用户ID,如：
 
 ```python
 var f = File.new()
@@ -27,10 +25,4 @@ var err = f.open_encrypted_with_pass("user://savedata.bin",File.WRITE,OS.get_uni
 f.store_var( game_state )
 f.close()
 ```
-
-This is all! Thanks for your cooperation, citizen.
-
-
-
-
-
+教程至此结束！谢谢你们的合作，公民们。
