@@ -154,7 +154,7 @@ func _ready():
 	set_fixed_process(true)
 
 ```
-注意，不光行为向量被修改了，被修改的还有重力。这是有意义的，它保证了新的向量方向。
+注意，不光行为向量被修改了，被修改的还有速率。这是有意义的，它保证了新的向量方向。
 
 法线也可以通过检测角度的方法来检测角色是否在地面上。如果法线指向（或者至少，在一定的阈值内），角色可以决定是否在那里。
 完成度更高的demo可以在引擎的demo压缩包中找到或者在 [demo folder](https://github.com/okamstudio/godot/tree/master/demos/2d/kinematic_char)。
