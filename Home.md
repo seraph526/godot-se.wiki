@@ -87,7 +87,7 @@ _Godot Engine制作游戏列表_
 #### 3D 教程
 *  [创建 3D 游戏](tutorial_3d)
 *  [材质](tutorial_materials) 
-*  [不变材质](tutorial_fixed_materials) 
+*  [固定材质](tutorial_fixed_materials) 
 *  [Shader 材质](tutorial_shader_materials) 
 *  [光照](tutorial_lighting) 
 *  [阴影](tutorial_shadow_mapping)
