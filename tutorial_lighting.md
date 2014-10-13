@@ -1,60 +1,53 @@
-# Lighting
+# 灯光 (Lighting)
 
-## Introduction
+## 介绍 
+灯光物体发射光线与材质混合，产生最终的可视效果。场景中的灯光有几种来源：
+* 来自材质本身，以emission颜色的形式(虽然它在不烘焙的情况下不会影响周围的物体)。
+* 灯光节点:平行光，泛光灯和聚光灯
+* 场景([Environment](class_worldenvironment))中的环境光.
+* 烘焙灯光(查看[Baked Light](tutorial_baked_light)教程)
 
-Lights emit light that mix with the materials and produces a visible result. Light can come from several types of sources in a scene:
+emission颜色是材质的一个属性，如前面材质教程中看到的（如果你还不了解，请先阅读)
 
-* From the Material itself, in the form of the emission color (though it does not affect nearby objects unless baked).
-* Light Nodes: Directional, Omni and Spot.
-* Ambient Light in the [Environment](class_worldenvironment).
-* Baked Light (see [Baked Light](tutorial_baked_light) tutorial).
+##　灯光节点 (Light Nodes) 
 
-The emission color is a material property, as seen in the previous tutorials about materials (go read them if you didn't at this point!).
-
-## Light Nodes
-
-As mentioned before, there are three types of light nodes: Directional, Ambient and Spot. Each has different uses and will be described in detail below, but firs let's take a look at the common parameters for lights:
+如前面中提到的，有三种类型的灯光节点：平行光，环境光和聚光灯。每种都有不同的用途，下面将逐一说明，但是，首先让我们看下常用的灯光参数:
 
 <p align="center"><img src="images/light_params.png"></p>
+每一个都有特别的用途:
+* **Enabled**:任何时候灯光都可以被禁用。
+* **Bake Mode**:当使用灯光烘焙时，灯光角色可以在此定义。即使灯光被禁用，此属性也不会失效，它允许设置一个灯光，然后禁用它用来做烘焙。
+* **Energy**:这是光的强度值倍数，当使用泛光灯和聚光灯制作HDR([HDR教程](tutorial_hdr) )时非常有用，它能在光源附近创建非常明亮的光斑。
+* **漫反射和镜面反射***:光值为材质亮度和漫反射颜色的乘积，所以，白色值并不意味着光也是白的，但原始颜色值会保留。
+* **Operator**:可以通过灯光的反向效果来制作黑暗效果。
+* **Projector**: 灯光可以投射漫反射灯光的纹理(目前只支持聚光灯)
 
-Each one has a specific function:
+### 平行光 (Directional Light)
 
-* **Enabled**: Lights can be disabled at any time.
-* **Bake Mode**: When using the light baker, the role of this light can be defined in this enumerator. The role will be followed even if the light is disabled, which allows to configure a light and then disable it for baking.
-* **Energy**: This value is a multiplier for the light, it's specially useful for HDR (See [HDR Tutorial](tutorial_hdr) ) and for Spot and Omni lights, because it can create very bright spots near the emissor.
-* **Diffuse and Specular**: These light values get multiplied by the material light and diffuse colors, so a white value does not mean that light will be white, but that the original color will be kept.
-* **Operator**: It is possible to make some lights negative for a darkening effect.
-* **Projector**: Lights can project a texture for the diffuse light (currently only supported in Spot light).
-
-### Directional Light
-
-This is the most common type of light and represents the sun. It is also the cheapest light to compute and should be used whenever possible (although it's not the cheapest shadow-map to compute, but more on that later). Directional light nodes are represented by a big arrow, which represent the direction of the light, however the position of the node does not affect the lighting at all, and can be anywhere.
+这是最常用的用来代替太阳光效果的灯类型，这也是最节省资源的灯光类型，当允许的情况下，要使用此类型（虽然它不是最节省shadow-map计算消耗的灯，但是不久会是的)。灯光节点在场景中显示为一个大箭头，箭头方向表示灯光方向，但是，节点的位置不会影响灯光效果，它可以在场景中的任意位置。
 
 <p align="center"><img src="images/light_directional.png"></p>
+基本上，朝向光源的方向会照亮，背向的是暗部。许多灯光都有一些特别的参数，但平行光非常简单，没有这些参数。
 
-Basically what faces the light is lit, what doesn't is dark. Most lights have specific parameters but directional lights are pretty simple in nature so they don't.
-
-### Omni Light
-
-Omni light is a point that throws light all around it up to a given radius (distance) that can be controlled by the user. The light attenuates with the distance and reaches 0 at the edge. It represents lamps or any other light source that comes from a point. 
+### 泛光源 (Omni Light)
+泛光源是一个发光点，有一个用户可以设置的发光半径(距离)。此光源强度随着距离变弱，当到达边缘时，强度为０。它用来代表灯或其他的点光源。
 
 <p align="center"><img src="images/light_omni.png"></p>
-
-The attenuation curve for these kind of lights in nature is computed with an inverse-quadratic function that never reaches zero and has almost infinitely large values near the emissor. 
-This makes them considerably inconvenient to tweak for artists, so Godot simulates them with an artist-controlled exponential curve instead.
+这种光的强度曲线是通过逆二次（inverse-quadratic）方程来计算的，它永远不会到达０，在接近光源处的值为无限大。
+这使得它对于艺术家来说，控制变得相当不方便。所以Godot使用艺术家控制指数曲线代替了逆二次方程。
 
 <p align="center"><img src="images/light_attenuation.png"></p>
 
-### Spot Light
+### 聚光灯 (Spot Light)
 
-Spot lights are similar to Omni lights, except they only operate between a given angle (or "cutoff"). They are useful to simulate flashlights, car lights, etc. This kind of light is also attenuated towards the opposite direction it points to.
+聚光灯和泛光灯很像，除了灯光角度(或"cutoff").它可以用来模拟手电筒，车灯等等。这种灯在其灯光相反的方向上也有衰减。
 
 <p align="center"><img src="images/light_spot.png"></p>
 
-## Ambient Light
+## 环境灯 (Ambient Light)
 
-Ambient light can be found in the properties of a WorldEnvironment (remember only one of such can be instanced per scene). Ambient light consists of a uniform light and energy. This light is applied the same to every single pixel of the rendered scene, except to objects that used baked light.
+环境灯可以在世界环境的属性中找到(记住，每个场景只能初始化一个这种类型的灯)，环境灯组成一个统一的灯和能量。这种灯对渲染场景上每个单独的象素的影响都一样，除了使用了烘焙效果的物体。
 
-## Baked Light
+## 烘焙灯 (Baked Light)
 
-Baked Light stands for pre-computed ambient light. It can serve multiple purposes, such as baking light emissors that are not going to be used in real-time, and baking light bounces from real-time lights to add more realism to a scene (see [Baked Light](tutorial_baked_light) tutorial for more information).
+烘焙灯用来表示预处理的环境灯。它可以用于多种不同的目的，如烘焙不实时发光的灯光，烘焙反射实时的灯光，以便让场景变得更真实 (查看 [Baked Light](tutorial_baked_light) 教程获取更多信息).
