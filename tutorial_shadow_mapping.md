@@ -1,97 +1,79 @@
-# Shadow Mapping
+# 阴影映射 (Shadow Mapping)
 
-## Introduction
+## 介绍
 
-Simply throwing a light is not enough to realistically illuminate a scene. It should be, in theory, but given the way video hardware works, parts of objects that should not be reached by light are lit anyway.
-Most people (including artists), see shadows as something projected by light, as if they were created by the light itself by darkening places that are hidden from the light source.
+只是设置一盏灯到场景并不能足以模拟真实的效果。它只是在理论上给显卡提供了一种工作方式，光线不能到达的物体部分不会被照亮。
+许多人（包括艺术家），都认为阴影是光线的投影，它们是由光线自己创造的黑暗区域，隐藏于光源之后的部分。
 
-This is actually not correct and it's important to understand that shadows are places where light simply does not reach. As a rule (and without counting indirect light) if a light is turned off, the places where shadow appear should remain the same. In other words, shadows should not be seen as something "added" to the scene, but as an area that "remains dark".
+这个理论实际上不是正确的，理解阴影是光线不能到达的区域是很重要的。作为一种规则(不考虑间接光源)，如果关闭一盏灯，原来的阴影区域还是会在那里。换句话说，阴影不是被填加到场景上的可见的物体，而是保持黑暗的一块区域。
 
-All light types in Godot can use shadow mapping, and all support several different techniques that trade quality by performance. Shadow mapping uses a texture storing the "depth view" of the light and checks against it in real-time for each pixel it renders. 
+Godot中的所有灯光类型都可以使用阴影贴图，所有都支持几种不同的技术以实现不同的渲染效率。阴影贴图使用一张存储了灯光的深度视图(depth view)纹理，在渲染时会检验每个像素。
 
-The bigger the resolution of the shadow map texture, the more detail the shadow has, but more video memory and bandwidth consumed (which means frame-rate goes down).
+阴影贴图的分辨率越大，阴影细节越高，但也会使用更多的内存和带宽（这也意味着帧率会下降）
 
-## Shadows by Light Type
+## 灯光的阴影类型 (Shadows by Light Type)
 
-### Directional Light Shadows
+### 平行光阴影 (Directional Light Shadows)
 
-Directional lights can affect a really big area. The bigger the scene, the bigger the affected area. Given the shadow map resolution stays the same, the same amount of shadow pixels cover a bigger area, resulting in blocky shadows. Multiple techniques exist to deal with resolution problems, but the most common one is PSSM (Parallel Split Shadow Maps):
+平等光会影响很大的区域。场景越大，影响的区域越大。如设置阴影贴图的分辨率保持不变，相同数量的阴影像素覆盖更大的区域，会导致块状阴影。出现了很多技术来解决这个问题，但最常用的是PSSM(六面体分割阴影映射(Parallel Split Shadow Maps))
 
 <p align="center"><img src="images/shadow_directional.png"></p>
 
-These techniques divide the view in 2 or 4 sections, and a shadow is rendered for each. This way, close obects can use larger shadow while further away objects will use one in less detail, but in proportion this seems to make the shadow map size increase while it's actually kept thr same. Of course, this technique is not free, the more splits the more the performance goes down. On mobile, generally it is convenient to not sure more tan 2 splits.
+这种技术将视图切分为2或4个部分，每个区域单独渲染。这样靠近的物体使用大的阴影，当物体远离时，使用更低细节的阴影，从一定意义上，这好像使得投影贴图的尺寸增加了，而实际上它并没有改变。当然这种技术也不是受约束的，分割越多，效率越低。在手机端，通常不要超过2个分割。
 
-An alternative technique is PSM (Perspective Shadow Mapping). This technique is much cheaper than PSSM (as cheap as orthogonal), but it only really works for a few camera angles respect to the light. In other words, PSM is only useful for games where the camera direction and light direction are both fixed, and the light is not parallel to the camera (which is when PSM completely breaks).
+另一个技术是PSM(透视阴影映射(Perspective Shadow Mapping)).这个技术比PSSM的消耗比PSSM要低（和正交(orthogonal)差不多),但它只在一定的入射光角度下正常工作。也就是说，PSM只在摄相机方向和光的方向都固定时才有用，当光线与摄相机平行时不工作（此时PSM完全不工作）
 
-### Omni Light Shadows
+### 泛光灯阴影  (Omni Light Shadows)
 
-Omnidirectional lights are also troubesome. How to represent 360 degrees of light with a single texture? There are two alternatives, the first one is to use DPSM (Dual Paraboloid Shadow Mapping). This technique is fast, but it requires DISCARD to be used (which makes it not very usable on mobile). DPSM can also look rather bad if the geometry is not tesselated enough, so more vertices might be neccesary if it doesnt'r look tight. The second option is to simply not use a shadow map, and use a shadow cubemap. This is faster, but requires six passes to render all directions and is not supported on the current (GLES2) renderer. 
+全方向的光源有一些麻烦。如果用一张纹理代表360度的光？有两种选择，第一种是使用DPSM(双抛物面阴影映射(Dual Paraboloid Shadow Mapping))。这种技术速度很快，但要使用显卡(DISCARD)(这使得它在mobile上没多大用途)。如果几何体的精度不够，DPSM的效果会相当差，所以如果几何体看起来不是很紧密，就需要更多的顶点，第二个选项是简单的不使用阴影贴图，而是使用阴影立方体贴图。这样速度很快，但是需要六通渲染所有的方向，在目前的GLES2渲染上还不支持。
 
 <p align="center"><img src="images/shadow_omni.png"></p>
+使用DPSM阴影映射时的一些注意事项：
+* 保持 Slope_Scale为0.
+* Z-Offset使用较小的值，如果细节看起来有问题，将值调小。
+* ESM过滤可以提升显示效果。
+* 两个阴影的缝合处通常都比较明显，旋转灯光来使用它们变得不明显
 
-As few considerations when using DPSM shadow maps:
-
-*  Keep Slope-Scale on 0.
-*  Use a small value for Z-Offset, if thigs look wrong, make it smaller.
-*  ESM filtering can improve the look.
-*  The seams between the two halfs of the shadow are generally noticeable, so rotate the light to make them show less.
-
-### Spot Light Shadows
-
-Spot light shadows are generally the simpler, just needing a single texture and no special techniques.
+### 聚光灯阴影 (Spot Light Shadows) 
+聚光灯阴影比较简单，只是需要一张纹理及可，不需要特别的技术。
 
 <p align="center"><img src="images/shadow_spot.png"></p>
 
-## Shadows Parameters
+## 阴影参数 (Shadows Parameters)
 
-The fact that shadows are actually a texture can generate several problems. The most common is Z fighting (lines at the edge of the objects that cast the shadows. There are two ways to fix this, the first is to tweak the offset parameters, and the second is to use a filtered shadow algorithm, which generally looks better and has not as many glitches, but consumes more GPU time.
+实际上，阴影只有一张纹理通常会有一些问题。最常见的就是Z轴排序(物体边缘线会投射阴影。有两个方法解决此问题，第一个方法是修改offset参数，第二个方法是使用过滤阴影算法，通常效果不错，而且没有更多的小问题，但是会消耗更多的GPU).
 
-### Adjusting Z-Offset
+### 调用Z-Offset (Adjusting Z-Offset)
 
-So, you have decided to go with non-filtered shadows because they are faster, you want a little more detail or maybe you just like the sexy saw-like shadow outlines because they remind you of your favorite previous-gen games. Truth is this can kind of be a pain, but most of the time it can be solved to nice results. There is no magic number and whathever resut you come up will be different from scene to scene, it just takes a while of tweaking. Let's go step by step.
+如果你决定要使用速度更快的无过滤阴影模式，如果想要获得更多的细节或者你喜欢性感的锯齿状的阴影边缘，因为这使你想起了精典的前一代游戏。真像是这是一种伤害，但是，大部分情况下，此问题是可以解决的，可以使它看起起更好一些。没有魔法数字，每个场景你会得到不同的显示效果，只是调节一些参数，让我们一步一步开始吧：
 
-First step is to turn on the shadows, let's assume that both Z-Offset and Z-Slope-Scale are at 0. You will be greeted by this:
+首先，打开阴影，我们假设Z-Offset和Z-Slop-Scale的值都是0,你会得到如下效果:
 
 <p align="center"><img src="images/shadow_offset_1.png"></p>
-
-Holy crap, shadow is all around the place and extremely glitchy! this happens because the shadow is fighting with the same geometry that is casting it. This is called "self-shadowing". To avoid this meaningless fight, you realize you need to make peace between the shadow and the geometry, so you push back the shadow a little by adjusting the shadow Z-Offset. This improves things a lot:
+我了个去，到下都是阴影，而且各种问题！发生这种情况是因为阴影和它投射的几体面在打架。这们称其为"self-shadowing".要避免这种情况，你要在几体面和阴影间找到一个平衡，通过调整阴影参数Z-Offset，使阴影向后偏移一点。效果会提高不少:
 
 <p align="center"><img src="images/shadow_offset_2.png"></p>
-
-But it's not quite perfect, self shadowing did not dissapear completely. So close to perfection but still not there.. so in a turn of greed you increase the Z-Offset even more!
+但是，还不是十分完美，self shadowing还是没有完全消失。离完美还差那么一点。所以还要再增加Z-Offset的值
 
 <p align="center"><img src="images/shadow_offset_3.png"></p>
 
-And it gets rid of those self-shadowings! hooray! except something is wrong.. oh, right. Being pushed back too much, the shadows start disconnecting from their casters, which looks pretty awful. Ok, you go back to the previous Z-offset. 
-This is when Z-Slope-Scale comes to save the day. This setting makes shadow caster objects thinner, so the borders don't self-shadow:
+所有的self-shadowings都消失了!除了有些问题。。。哦，好吧。继续调节，阴影已经不在它们的投射物体上了，这效果看起来十分糟糕。好吧，让我们把参数调节回来。
+
+现在Z-Slop-Scale闪亮登场。此设置使阴影投射物体变薄，所以边框不再有self-shadow:
 
 <p align="center"><img src="images/shadow_offset_4.png"></p>
-
-Aha! Finally something that looks acceptable. It's perfectly acceptable and you can perfectly ship a game that looks like this (imagine you are looking at Final Fantasy quality art btw, not this horribe attempt at 3D modelling). There may be very tiiny bits left of self shadowing that no one cares about, so your inextinguishable greed kicks in again and you raise the Z-Slope Scale again:
+哈!最后的效果还能让人接受。你可以完美的像这样驾驭游戏了(想像你是在看最终幻想级别的游戏，而不是在做一个糟糕的3D模型尝试).可能还会有一些很小的self shadowing存在，但没人会注意，所以你的贪婪的心又开始作祟继续调节Z-Slop Scale的值：
 
 <p align="center"><img src="images/shadow_offset_5.png"></p>
 
-Well, that was too much, shadows casted are way too thin and don't look good anymore. Well, though luck, the previous setting was good anyway, let's accept that perfection does not exist and move on to something else.
+好吧，差不多了，阴影投射物体太薄了，看起来不是很好。如果运气好的话，前面的设置效果会很不错，让我们接受这并不存在的完美，再来看些别的东西.
 
-### Shadow Filtering
+### 阴影过滤 (Shadow Filtering)
 
-Raw shadows are blocky. Increasing their resolution just makes smaller blocks, but they are still blocks.
-Godot offers a few ways to filter them (shadow in the example is low-resolution on purpose!):
+原始阴影是块状的。增加分辨率会让块变小，但仍然是块状的。
+Godot提供了一些方式可以过滤它们(例子中的阴影是为了需要故意做的低分辨率):
 
 <p align="center"><img src="images/shadow_filter_options.png"></p>
+PCF5和PCF13是简单的纹理空间过滤(texture-space filtering).它会让纹理效果变得更让人接受，但想要看起来效果还不错，仍然需要一定的分辨率。
 
-PCF5 and PCF13 are simple texture-space filtering. Will make the texture a little more acceptable but still needs considerable resolution for it to look good.
-
-ESM is a more complex filter and has a few more tweaking parameters. ESM uses shadow blurring (amount of blur passes and multiplier can be adjusted).
-
-
-
- 
-
-
-
-
-
-
-
-
+ESM是复杂些的过滤，有一些调节参数。ESM使用阴影模糊（模糊通道的数量，乘数可以调节).
