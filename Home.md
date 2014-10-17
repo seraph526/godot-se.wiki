@@ -131,6 +131,7 @@ _Godot Engine制作游戏列表_
 #### 语言及脚本
 
 *  [GDScript](gdscript) 内置的简单高效又不失灵活的脚本语言.
+*  GDScript (More Efficiently) 从其他程序快速迁移过来的一些建议.
 *  [Shader](shader) 内置的跨平台 shader 语言.
 *  [Locales](locales) 支持的语言本地化/locale列表.
 
