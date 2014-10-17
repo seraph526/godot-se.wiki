@@ -1,24 +1,20 @@
-# Shading Language
+# Shading 语言
 
-### Introduction
-
-Godot uses a simplified shader language (almost a subset of GLSL). Shaders can be used for:
-
-*  Materials
-*  Post-Process
+### 介绍
+Godot使用简单的shader语言(基本是GLSL的子集).Shader可以用来:
+*  材质(Materials)
+*  后期处理(Post-Process)
 *  2D
+它被划分为*Vertex*和"Fragment"部分.
 
-and are divided in *Vertex* and *Fragment* sections.
+### 语言 
 
-### Language
+#### 归类 (Typing)
+这个语言是静态类型，只支持一些操作。Arrays, classes, structures等等是不支持的。提供了一些内建类型:
 
-#### Typing
+#### 数据类型
 
-The language is statically type and only supports a few operations. Arrays, classes, structures, etc are not supported. Several built-in datatypes are provided:
-
-#### Data Types
-
-| DataType   | Description                                                | 
+| 数据类型   | 描述                                                | 
 | --------   | -----------                                                | 
 | void       | Void                                                       | 
 | bool       | boolean (true or false)                                    | 
@@ -31,9 +27,8 @@ The language is statically type and only supports a few operations. Arrays, clas
 | texture    | texture sampler, can only be used as uniform               | 
 | cubemap    | cubemap sampler, can only be used as uniform               | 
 
-#### Syntax
-
-The syntax is similar to C, with statements ending in ; , and comments as // and /* */.
+#### 语法
+语法和C类似，语句以";"结束,注释是//和/**/.
 Example:
 
 ```c
@@ -42,9 +37,9 @@ vec3 b;
 b.x = a;
 ```
 
-####  Swizzling
+####  混合(Swizzling)
 	
-It is possible to use swizzling to reasigning subindices or groups of subindices, in order:
+可以使用混合按顺序重新定义索引或组的索引:
 	
 ```c
 vec3 a = vec3(1,2,3);
@@ -53,9 +48,9 @@ vec2 c = a.xy; // c will contain vec2(1,2)
 vec4 d = a.xyzz; // d will contain vec4(1,2,3,3)
 ```
 	
-####  Constructors
+####  构造函数 (Constructors)
 	
-Constructors take the regular amount of elements, but can also accept less if the element has more subindices, for example:
+构造函数通常需要一定数量的参数，但也可以接收少于指定数量的参数，如果接收的参数中有子索引,如:
 	
 ```c
 vec3 a = vec3( 1, vec2(2,3) );
@@ -67,9 +62,9 @@ mat3 m = mat3( a,b,c );
 
 	
 	
-###  Conditionals
+###  条件 (Conditionals)
 	
-For now, only the "if" conditional is supported. Example:
+现在，只支持if条件，如：
 
 ```c
 if (a < b) {
@@ -79,7 +74,7 @@ if (a < b) {
 
 ###  Uniforms
 	
-A variable can be declared as uniform. In this case, it's value will come from outside the shader (it will be the responsibility of the material or whatever using the shader to provide it).
+变量可以被声明为uniform.这样，它的值可以来自shader以外（它可以是材质或任何提供给shader使用的变量)
 	
 ```c
 uniform vec3 direction;
@@ -91,7 +86,7 @@ vec3 result = tint.rgb * direction;
 	
 ###  Functions
 	
-Simple support for functions is provided. Functions can't access uniforms or other shader variables.
+只提供对函数的简单支持。函数不可以访问uniforms或其他的shader变量。
 	
 ```c
 
@@ -106,7 +101,7 @@ vec3 c = addtwo(vec3(1,1,1)+vec3(2,2,2));
 	
 ###  Built-In Functions
 	
-Several Built-in functions are provided for convenience, listed as follows:
+为了方便提供了一些内置函数，列表如下:
 	
 | Function | Description |
 | -------- | --------- |
@@ -148,7 +143,7 @@ Several Built-in functions are provided for convenience, listed as follows:
 
 ###  Built-In Variables
 	
-Depending on the shader type, several built-in variables are available, listed as follows:
+基于shader类型，有一些内置变量可用，列表如下:
 	
 #####  Material - VertexShader
 	
@@ -213,7 +208,7 @@ Depending on the shader type, several built-in variables are available, listed a
 
 ###  Examples
 	
-Material that reads a texture, a color and multiples them, fragment program:
+材质读取一张纹理图texture，一个颜色color,相乘，fragment程序:
 	
 ```c
 
@@ -223,15 +218,13 @@ uniform texture source;
 DIFFUSE = color.rgb * tex(source,UV).rgb;
 
 ```
-	
-Material that glows from red to white:
+材质发光从红色变成白色:
 	
 ```c
 
 DIFFUSE = vec3(1,0,0) + vec(1,1,1)*mod(TIME,1.0);
 
 ```
-
 Standard Blinn Lighting Shader
 
 ```c
@@ -247,11 +240,10 @@ if (NdotL > 0.0) {
 	
 ###  Notes
 	
-
-  * **Do not** use DIFFUSE_ALPHA unless you really intend to use transparency. Transparent materials must be sorted by depth and slow down the rendering pipeline. For opaque materials, just use DIFFUSE.
-  * **Do not** use DISCARD unless you really need it. Discard makes rendering slower, specially on mobile devices.
-  * TIME may reset after a while (may last an hour or so), it's meant for effects that vary over time.
-  * In general, every built-in variable not used results in less shader code generated, so writing a single giant shader with a lot of code and optional scenarios is often not a good idea.
+  * **Do not**:不要使用DIFFUSE_ALPHA，除非你真的要使用透明.透明材质要使用深度存储，这会降低渲染管线。对于不透明的材质，只要使用DIFFUSE.
+  * * **Do not**:除非你真的需要，不要使用DISCARD,Discard会让渲染变慢，特别是在mobile设备上.
+  * 一定时间后TIME会被重置(大概持续一个小时左右)，所以效果是一直在变化的。
+  * 通常，不要为了写更少的shader代码，而使用内置变量，为了某个伟大的shader而写大量的代码或有很多可选性通常不是一个好主意.
 	
 --- //[[reduzio@gmail.com|Juan Linietsky]] 2013/11/10 18:10//
 
