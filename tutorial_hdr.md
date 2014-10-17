@@ -1,91 +1,82 @@
-# High Dynamic Range
+# 高动态范围 (High Dynamic Range)
 
-## Introduction
+## 介绍
 
-Normally, an artist does all the 3D modelling, then all the texturing, looks at his or her awesome looking model in the 3D DCC and says "looks fantastic, ready for integration!" then goes into the game, lighting is setup and the game runs.
+通常，艺术家制作所有的3D模型，然后是所有的贴图，在3D DCC中查看他/她的令人惊叹的模型，说"看起来很不错，可以使用了!",然后导入到游戏中，设置灯光，游戏运行。
 
-So where does all this HDR stuff thing come from? The idea is that instead of dealing with colors that go from black to white (0 to 1), we use colors whiter than white (for example, 0 to 8 times white).
+那么，HDR是从哪来的？这是用来代替处理颜色的，值从黑到白(0到1),我们使用比还白的颜色（如，0到8倍的白)
 
-To be more practical, imagine that in a regular scene, the intensity of a light (generally 1.0) is set to 5.0. The whole scene will turn very bright (towards white) and look horrible.
-After this the luminance of the scene is computed by averaging the luminance of every pixel of it, and this value is used to bring the scene back to normal ranges. This last operation is called tone-mapping. Finally, we are at a similar place from where we started:
+更实际些，想像一下，在一个普通的场景中，光的强度（通常为1.0)设置为5.0,整个场景会变得非常亮（相对白色而言)，看起来有点恐怖。
+
+之后，场景的亮度是通过所的有像素的平无均值计算的，这个值用来使场景回到普通的亮度范围。最后的操作是tone-mapping.最后，我得到和起始差不多的场景:
 
 <p align="center"><img src="images/hdr_tonemap.png"></p>
 
-Except the scene is more contrasted, because there is a higher light range in play. What is this all useful for? The idea is that the scene luminance will change while you move through the world, allowing situations like this to happen:
+除非场景需要更高的对比度，因为在游戏中高光范围。这个有哪些有用的用途呢？用途是当你在世界场景中移动时，场景的亮度会改变，允许像下面这样的情况：
 
 <p align="center"><img src="images/hdr_cave.png"></p>
 
-Additionally, it is possible to set a threshold value to send to the glow buffer depending on the pixel luminance. This allows for more realistic light bleeding effects in the scene.
+特别的，可以设置一个阀值传递给发光缓冲区，它取决于像素的亮度。这可以获得更加真实的灯光渗色效果。
 
-## Linear Color Space
+## 线性颜色空间 （Linear Color Space)
 
-The problem with this technique is that computer monitors apply a gamma curve to adapt better to the way the human eye sees. Artists create their art on the screen too, so their art has an implicit gamma curve applied to it. 
-The color space where images created in computer monitors exist is called "sRGB". Every visual content that people has on their computers or downloads from the internet (such as pictures, movies, porn, etc) is in this colorspace.
+这个技术的问题是显示器使用了gamma曲线来调整使之更符合人眼和习惯。艺术家也在屏幕上创造他们的作品，所以他们的作品会受到隐含的gamma曲线的影响。
+显示器上的图片的颜色空间叫作"sRGB".每个可视化的内容，在电脑上的，或者从网上下载的(如图片，视频，色情照片等)都属于这个空间。
 
 <p align="center"><img src="images/hdr_gamma.png"></p>
+HDR算法需要我们乘以场景的不同值以调整场景曝光为不同的亮度值，我们通过这个方法来得到曲线，因为我们需要线性空间的颜色。
 
-The mathematics of HDR require that we multiply the scene by different values to adjust the luminance and exposure to different light ranges, and this curve gets in the way as we need colors in linear space for this.
+## 线性颜色空间 & 资产管线 (Linear Color Space & Asset Pipeline)
 
-## Linear Color Space & Asset Pipeline
+工作于HDR模式不只是点下开关这么简单。首先，导入图片资产必须在导入时转化为线性空间。有两种方式:
 
-Working in HDR is not just pressing a switch. First, imported image assets must be converted to linear space on import. There are two ways to do this:
+### SRGB->Linear图片导入时转化 (SRGB->Linear conversion on image import)
 
-### SRGB->Linear conversion on image import
+这是使用线性资产兼容性最好的方式，它在任何平台都会正常工作，包括mobile设置。最大的问题是质量的丢失，因为sRGB的出现也是为了避免同样的问题。使用8bits通道表示线性颜色从人眼的角度看是没有效率的。这些纹理随后会被压缩，问题会更明显。
+但，在任何情况下，这都是最简单的解决方法.
 
-This is the most compatible way of using linear-space assets and it will work everywhere including all mobile devices. The main issue with this is loss of quality, as sRGB exists to avoid this same problem. Using 8 bits per channel to represent linear colors is inefficient from the point of view of the human eye. These textures might be later compressed too, which makes the problem worse. 
+### 硬件sRGB->Linear转化 (Hardware sRGB -> Linear conversion)
 
-In any case though, this is the easy solution that works everywhere.
+这是最正确的使用线性空间的方式，因为基于GPU的纹理采样在使用浮点读取纹理后会做转化。这种方式在PC和consoles上都正常工作，但许多mobile设备都不支持，或者不支持压缩的纹理格式(如ios)
 
-### Hardware sRGB -> Linear conversion.
+### 最后转化Linear -> sRGB (Linear -> sRGB at the end)
 
-This is the most correct way to use assets in linear-space, as the texture sampler on the GPU will do the conversion after reading the texel using floating point. This works fine on PC and consoles, but most mobile devices do no support it, or do not support it on compressed texture format (iOS for example).
+在所有的渲染完毕后，线性空间渲染的图片会被转化回sRGB模式。要做到这点，只要在当前的环境[Environment](class_environment)中简单开启sRGB转化即可(下面会详细讲述)
 
+记住 sRGB -> Linear和Linear -> sRGB转化两个都要同时开启.如果没有开启其中的一项会导致可怕的视觉效果，这种效果只适合于实验性的前卫独立游戏。
 
-### Linear -> sRGB at the end.
-
-After all the rendering is done, the linear-space rendered image must be converted back to sRGB. To do this, simply enable sRGB conversion in the current [Environment](class_environment) (more on that below). 
-
-Keep in mind that sRGB -> Linear and Linear -> sRGB conversions must always be **both** enabled. Failing to enable one of them will result in horrible visuals suitable only for avant garde experimental indie games.
-
-## Parameters of HDR
-
-HDR is found in the [Environment](class_environment) resource. These are found most of the time inside a [WorldEnvironment](class_worldenvironment) node, or set in a camera. There are many parameters for HDR:
+## HDR参数 (Parameters of HDR)
+在[Environment](class_environment)资源中可以找到HDR选项。这些大部分时候可以在[WorldEnvironment](class_worldenvironment)节点或camera设置中找到。HDR有许多参数:
 
 <p align="center"><img src="images/hdr_parameters.png"></p>
 
 ### ToneMapper
-
-The ToneMapper is the heart of the algorithm. Many options for tonemappers are provided:
-
-* Linear: Simplest tonemapper. It does it's job for adjusting scene brightness, but if the differences in light are too big, it will cause colors to be too saturated.
-* Log: Similar to linear, but not as extreme.
-* Reinhardt: Classical tonemapper (modified so it will not desaturate as much)
-* ReinhardtAutoWhite: Same as above, but uses the max scene luminance to adjust the white value.
+ToneMapper是核心的算法。它提供了很多选项:
+* Linear:最简单的tonemapper.它的主要工作是调节场景亮度，但如果亮度差异太大，它会导致颜色过饱和。
+* Log:和linear类似,但没有那么极端。
+* Reinhardt:传统的tonemapper(调节此项不会太降低饱和度)
+* ReinhardtAutoWhite:和上面的一样，但是使用场景的最大亮度来调节白色值。
 
 ### Exposure
 
-The same exposure parameter as in real cameras. Controls how much light enters the camera. Higher values will result in a brighter scene and lower values will result in a darker scene.
+和真实相机一样的曝光参数。控制进度相机的光量。大的数值会使场景更亮，低的数值会导致暗的场景。
 
 ### White
 
-Maximum value of white.
+白色的最大值。
 
 ### Glow Threshold
-
-Determine above which value (from 0 to 1 after the scene is tonemapped), light will start bleeding.
+决定超过哪个值（0到1,场景被色调调节之后），灯光开始渗色。
 
 ### Glow Scale
-
-Determine how much light will bleed.
+决定灯光渗色多少.
 
 ### Min Luminance
 
-Lower bound value of light for the scene at which the tonemapper stops working. This allows dark scenes to remain dark.
+场景灯光的最小值，此时tonemapper停止工作。这使得黑暗的场景一直保持黑暗。
 
 ### Max Luminance
-
-Upper bound value of light for the scene at which the tonemapper stops working. This allows bright scenes to remain saturated.
+场景灯光的最大值，此时tonemapper停止工作，这使得明亮的场景一直处于饱和状态。
 
 ### Exposure Adjustment Speed
-
-Auto-exposure will change slowly and will take a while to adjust (like in real cameras). Bigger values means faster adjustment.
+自动曝光会慢慢的改变，有一个调整的过程(像真实的相机一样)。大的值意味着调整速度快。
