@@ -1,108 +1,88 @@
 # Viewports
 
-###Introduction
-
-Godot has a small but very useful feature called viewports. Viewports are, as they name implies, rectangles where the world is drawn. They have three main uses, but can flexibly adapted to a lot more. All this is done via the [Viewport](class_viewport) node.
+###介绍
+Godot有一个很小但很实用的功能叫视图。视图，就像它的名字一样，是一个矩形区域，世界场景会被绘制在这个矩形区域内。它的主要用途有三个，但它可以方便的适用于更多用途。所有的这些都是通过[Viewport](class_viewport)节点来实现的。
 
 <p align="center"><img src="images/viewportnode.png"></p>
 
-The main uses in question are:
-
-* **Scene Root**: The root of the active scene is always a Viewport. This is what displays the scenes created by the user. (You should know this by having read previous tutorials!)
-* **Sub-Viewports**: These can be created when a Viewport is a child of a [Control](class_control).
-* **Render Targets**: Viewports can be set to "RenderTarget" mode. This means that the viewport is not directly visible, but it's contents can be accessed via a [Texture](class_texture).
+主要用途的一些问题如下：
+场景根节点(Scene Root)：被激活的场景根场景节点通常就是一个viewport。它是由用户创建用来显示场景上内容的。（通过阅读之前的章节你可以了解到这点）
+子视图(Sub-Viewports)： 当其为[Control](class_control)的子节点时，可以创建一个子视图
+渲染目标（Render Target）：视图可以被设置成”Render Target”模式。这种模式下，viewport在场景上不直接可见，但它的内容可以通过[Texture](class_texture)来访问
 
 ###Input
-
-Viewports are also responsible of delivering properly adjusted and scaled input events to all it's children nodes. Both the root viewport and sub-viewports do this automatically, but render targets do not. Because of this, the user must do it manually via the [Viewport.input](class_viewport#input) function if needed.
+视图可以向它的子节点传递和映射输入事件。Viewport和sub-subviewports都可以自动实现这一点，但是render target如果想要实现这个功能，需要通过[Viewport.input](class_viewport#input) 手动实现
 
 ###Listener 
-
-Godot supports 3D sound (in both 2D and 3D nodes), more on this can be found in another tutorial (one day..). For this type of sound to be audible, the viewport needs to be enabled as a listener (for 2D or 3D). If you are using a custom viewport to display your world, don't forget to enable this!
+Godot支持3D音效(2D和3D节点都可以实现此功能)，更多介绍可以在另外一篇教程中找到［译者注：没找到作者说的这篇教程］。如果要让这种类型的声音节点可以被听到，需要将视图设置为lisener(2D或3D)。如果你是用的自定义的视图显示你的游戏场景，不要忘记将此设置打开。
 
 ### Cameras (2D & 3D)
-
-When using a 2D or 3D [Camera](class_camera) / [Camera2D](class_camera2d), cameras will always display on the closest parent viewport (going towards the root). For example, in the following hierarchy:
+使用2D(Camera2D)或3D( [Camera](class_camera) / [Camera2D](class_camera2d))摄像机时,摄像机会显示离它最近的父视图(viewport)的内容（层级向根节点方向），如下面的层级关系：
 
 - Viewport
   - Camera
-
-Camera will display on the parent viewport, but in the following one:
+此处，摄像机会显示其父级视图中的内容，但下面的节点关系中：
 
 - Camera
   - Viewport
+  - 
+它将不显示视图中的内容（如果有一个子场景，可能会显示根节点视图中的内容）
 
-It will not (or may display in the root viewport if this is a subscene).
-
-There can be only one active camera per viewport, so if there is more than one, make sure that the desired one has the "current" property set, or make it the current camera by calling:
+每个视图只允许有一个激活状态的摄像机。所以，如果当前如果有多个摄像机，要使用的摄像机一定要设置”current”属性，或通过脚本的方式设置：
 
 ```python
 camera.make_current()
 ```
 ### Scale & Stretching
 
-Viewports have a "rect" property. X and Y are often not used (only the root viewport really uses them), while WIDTH AND HEIGHT represent the size of the viewport in pixels. For Sub-Viewports, these values are overridden by the ones from the parent control, but for render targets this sets their resolution.
-
-It is also possible to scale the 2D content and make it believe the viewport resolution is other than the one specified in the rect, by calling:
+视图有个”rect”属性,X和Y属性通常不使用（只有根视图会真用到它们）。WIDTH和HEIGHT代替视图的大小，单位px。对于子视图，这些值会被父级的control重写。注意，如viewport设置为render targets,那么这里设置的则是分辨率。
+可以通过缩放2D内容的方法使viewport的分辨率不同于在rect属性中设置的值，实现方法如下：
 
 ```python
 viewport.set_size_override(w,h) #custom size for 2D
 viewport.set_size_override_stretch(true/false) #enable stretch for custom size
 ```
-
-The root viewport uses this for the stretch options in the project settings.
+根视图的拉伸设置选项在项目设置中
 
 ### Worlds
-
-For 3D, a Viewport will contain a [World](class_world). This is basically, the universe that links physics and rendering together. Spatial-base nodes will register using the World of the closest viewport. By default,  newly created viewports do not contain a World but use the same as a parent viewport (root viewport does contain one though, which is the one objects are renderer by default). A world can be set in a viewport using the "world" property, and that will separate all children nodes of that viewport from interacting with the parent viewport world. This is specially useful in scenarios where, for example, you might want to show a separate character in 3D imposed over the game (like in Starcraft).
-
-As a helper for situations where you want to create viewports that display single objects and don't want to create a world, viewport has the option to use it's own World. This is very useful when you want to instance 3D characters or objects in the 2D world.
-
-For 2D, each Viewport always contains it's own [World2D](class_world2d). This suffices in most cases, but in case sharing them may be desired, it is possible to do so by calling the viewport API manually.
+对于3D场景，视图要包含一个 [World](class_world),这是3D世界链接物理和渲染的基础。Spatial-base节点将注册到最近的world中的视图节点中去。默认条件下，新创建的视图是不包括World的，它是使用与父视图相同的内容（根视却包含有一个world,它是被默认被渲染的物体）。可通过设置viewport属性的方法设置要一个World，这会分割这个视图的所有子节点与其父节点的视图世界的联系。这一功能在做场景介绍功能时特别有用。例如，你想要在场景中显示一个独立的人物形像到游戏中（就像Starscraft中的效果）
+还有一种情况，如果想要让视图只显示单一物体，而不想创建world,可以使用视图的使用自身world的功能。当想要在2D场景中使用3D人物或物体时，这一功能非常有用。
+对于2D场景，视图通常包含一个自身的 [World2D](class_world2d)。这通常能满足大部分做法，但当想要共享视图内容时，可以通地调用viewport api的方便来实现。
 
 ### Capture
-
-It is possible to query a capture of the viewport contents. For the root viewport this is effectively a screen capture. This is done with the following API:
+视图的内容是可以被捕捉到的。对于根视图而言，这是一个十分有效的截屏方式，调用api的方式如下：
 
 ```python
 # queues a screen capture, will not happen immediately
 viewport.queue_screen_capture() 
 ```
-
-After a frame or two (check _process() ), the capture will be ready, get it back by using:
+在一到两帧之后（通过_process()检测），捕捉即可以被访问，通过以下的方式来调用：
 ```python
 var capture = viewport.get_screen_capture()
 ```
-If the returned image is empty, capture still didn't happen, wait a little more, as this API is asyncronous.
+如果返回的图为空，说明捕捉还没有发生，稍等一会儿，因为这个api是异步的。
 
 ### Sub-Viewport
 
-If the viewport is a child of a control, it will become active and display anything it has inside. The layout is something like this:
-
+如果视图为control的子节点，那么它将可以被激活并显示它包含的任何东西，结构如下：
 -  Control
    -  Viewport
-
-The viewport will cover the area of it's parent control completely.
-
+视图将彻底的覆盖其父级control区域。
 
 <p align="center"><img src="images/subviewport.png"></p>
 
 
 ### Render Target
-
-To set as a render target, just toggle the "render target" property of the viewport to enabled. Note that whatever is inside will not be visible in the scene editor. To display the contents, the render target texture must be used. This can be requested via code using (for example):
+要设置一个渲染对象，只要将视图的”render target”属性开启。开启后，节点下的任何内容都不会在场景编辑器中显示，要显示，一定要使用render target texture。可以通过以下的代码来访问：
 
 ```python
 var rtt = viewport.get_render_target_texture() 
 sprite.set_texture(rtt)
 ```
-
-By default, re-rendering of the render target happens when the render target texture has been drawn in a frame. If visible, it will be rendered, otherwise it will not. This behavior can be changed to manual rendering (once), or always render, no matter if visible or not.
-
-A few classes are created to make this easier in most common cases inside the editor:
+默认情况下，当Render target在一个帧中被绘制时会被重新渲染。如果可见就会被渲染，否则不渲染。这一机制可以通过手动的方法设置为一次（once）或经常渲染（always）,无论其当前是否可见。
+在编辑器里已经有了一些类，在编辑器环境下，很多时候可以简化一些操作:
 
 * [ViewportSprite](class_viewportsprite) (for 2D).
 * [ViewportQuad](class_viewportquad) (for 3D).
 * [ViewportFrame](class_viewportframe) (for GUI).
-
-Make sure to check the viewport demos! (viewport folder in the demo.zip available to download, or [here](https://github.com/okamstudio/godot/tree/master/demos/viewport).
+请查看viewport的demo演示（demo.zip的viewport文件夹，你也可以从这里[here](https://github.com/okamstudio/godot/tree/master/demos/viewport)下载）
