@@ -98,6 +98,7 @@ _Godot Engine制作游戏列表_
 *  [光照](tutorial_lighting) 
 *  [阴影](tutorial_shadow_mapping)
 *  [动态全局光/High Dynamic Range](tutorial_hdr)
+*  [3D表现和限制](3D Performance & Limitations)
 *  ~~[光线烘培](tutorial_light_baking)~~ 
 *  ~~[3D 精灵](tutorial_3d_sprites)~~ 
 *  ~~[使用 AnimationTreePlayer](tutorial_animation_tree)~~
@@ -105,11 +106,11 @@ _Godot Engine制作游戏列表_
 *  ~~[车辆](tutorial_vehicle)~~ 
 *  ~~[GridMap (3D TileMap)](tutorial_grid_map)~~ 
 *  ~~[环境音效](tutorial_spatial_audio)~~ 
-
+*  ~~[卡通渲染](Toon Shading)~~
 #### 数学
 
-*  ~~[向量数学](tutorial_vector_math)~~
-*  ~~[矩阵变换](tutorial_transforms)~~
+*  [向量数学](tutorial_vector_math)
+*  [矩阵变换](tutorial_transforms)
 
 #### 进阶
 
