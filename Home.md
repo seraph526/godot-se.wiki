@@ -73,15 +73,21 @@ _Godot Engine制作游戏列表_
 *  [存档加密](tutorial_encrypting_savegames)
 *  [国际化支持 (多语言)](tutorial_localization)
 *  [处理程序退出请求](tutorial_quit)
+*  [停止游戏](Pausing The Game)
 *  ~~[输入事件与动作/Actions](tutorial_input_events)~~
+*  ~~[基础网络(TCP&UDP)](Basic Networking (TCP&UDP))~~
 *  ~~[手柄/键盘控制界面](tutorial_gp_gui)~~
 
 #### 2D 教程
 *  [物理与碰撞 (2D)](tutorial_physics_2d)
 *  [图块地图/Tile Map](tutorial_tilemap)
 *  [运动角色 (2D)](tutorial_kinematic_char)
-*  ~~[Cut-Out 动画](tutorial_cutout)~~
-*  ~~[GUI 皮肤](tutorial_gui_skinning)~~
+*  [粒子系统](Particle Systems (2D))
+*  [画布层](Canvas Layers)
+*  [Cut-Out 动画](tutorial_cutout)
+*  [GUI 皮肤](tutorial_gui_skinning)
+*  [自定义GUI Controls](Custom GUI Controls)
+*  [自定义绘制Node2D/Control](Custom Drawing in Node2D/Control)
 *  ~~[Node2D/Control 自定义绘制](tutorial_custom_draw_2d)~~
 
 #### 3D 教程
