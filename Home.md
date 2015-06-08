@@ -15,7 +15,9 @@
      [https://github.com/okamstudio/godot/wiki](https://github.com/okamstudio/godot/wiki)<br/>
  ## 非官方教程:<br/>
      1.[https://github.com/marynate/godot/wiki](https://github.com/marynate/godot/wiki)<br/>
-     2.[http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/](http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/)
+     2.[http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/]
+(http://www.reddit.com/r/godot/comments/1vcnen/notes_on_undocumented_tidbits/)
+     3.[http://www.gamefromscratch.com/](http://www.gamefromscratch.com/)
 #案例演示
 <a name="commercial" />
 ### 商业游戏
